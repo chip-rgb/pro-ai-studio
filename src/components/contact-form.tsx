@@ -1,0 +1,149 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { MessageCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
+import emailjs from "@emailjs/browser";
+
+const ContactForm = () => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    company: "",
+    message: ""
+  });
+  const { toast } = useToast();
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+
+    try {
+      // EmailJS configuration - you'll need to set up your EmailJS account
+      await emailjs.send(
+        'service_aisolutions', // Replace with your EmailJS service ID
+        'template_contact', // Replace with your EmailJS template ID
+        {
+          from_name: `${formData.firstName} ${formData.lastName}`,
+          from_email: formData.email,
+          company: formData.company,
+          message: formData.message,
+          to_email: 'hello@aisolutions4you.com'
+        },
+        'your_public_key' // Replace with your EmailJS public key
+      );
+
+      toast({
+        title: "Message sent!",
+        description: "Thank you for your message. We'll get back to you within 24 hours.",
+      });
+
+      // Reset form
+      setFormData({
+        firstName: "",
+        lastName: "",
+        email: "",
+        company: "",
+        message: ""
+      });
+    } catch (error) {
+      toast({
+        title: "Error sending message",
+        description: "Please try again or contact us directly at hello@aisolutions4you.com",
+        variant: "destructive",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  return (
+    <div className="bg-gradient-card border border-border/50 rounded-2xl p-8 glass-effect">
+      <div className="flex items-center mb-6">
+        <MessageCircle className="w-8 h-8 text-primary mr-3" />
+        <h3 className="text-2xl font-bold">Get in Touch</h3>
+      </div>
+      
+      <form onSubmit={handleSubmit} className="space-y-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-sm font-medium mb-2">First Name</label>
+            <Input 
+              name="firstName"
+              placeholder="John" 
+              value={formData.firstName}
+              onChange={handleChange}
+              required
+            />
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-2">Last Name</label>
+            <Input 
+              name="lastName"
+              placeholder="Doe" 
+              value={formData.lastName}
+              onChange={handleChange}
+              required
+            />
+          </div>
+        </div>
+        
+        <div>
+          <label className="block text-sm font-medium mb-2">Email</label>
+          <Input 
+            name="email"
+            type="email" 
+            placeholder="john@company.com" 
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        
+        <div>
+          <label className="block text-sm font-medium mb-2">Company</label>
+          <Input 
+            name="company"
+            placeholder="Your Company Name" 
+            value={formData.company}
+            onChange={handleChange}
+          />
+        </div>
+        
+        <div>
+          <label className="block text-sm font-medium mb-2">Message</label>
+          <Textarea 
+            name="message"
+            placeholder="Tell us about your automation needs..." 
+            className="min-h-[120px]"
+            value={formData.message}
+            onChange={handleChange}
+            required
+          />
+        </div>
+        
+        <Button 
+          type="submit"
+          variant="hero" 
+          size="lg" 
+          className="w-full" 
+          disabled={isSubmitting}
+        >
+          {isSubmitting ? "Sending..." : "Send Message"}
+        </Button>
+      </form>
+    </div>
+  );
+};
+
+export default ContactForm;

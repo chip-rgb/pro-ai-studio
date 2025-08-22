@@ -28,7 +28,11 @@ const HeroSection = () => {
               Get the Free Guide
               <ArrowRight className="ml-2" />
             </Button>
-            <Button variant="premium" size="xl">
+            <Button 
+              variant="cta" 
+              size="xl"
+              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+            >
               Book a Consultation
             </Button>
           </div>

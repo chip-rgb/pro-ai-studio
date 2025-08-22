@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Calendar, Mail, Phone, MessageCircle } from "lucide-react";
+import { Calendar, Mail, Phone } from "lucide-react";
+import ContactForm from "./contact-form";
 
 const PricingContact = () => {
   return (
@@ -18,47 +17,7 @@ const PricingContact = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           {/* Contact Form */}
-          <div className="bg-gradient-card border border-border/50 rounded-2xl p-8 glass-effect">
-            <div className="flex items-center mb-6">
-              <MessageCircle className="w-8 h-8 text-primary mr-3" />
-              <h3 className="text-2xl font-bold">Get in Touch</h3>
-            </div>
-            
-            <form className="space-y-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">First Name</label>
-                  <Input placeholder="John" />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Last Name</label>
-                  <Input placeholder="Doe" />
-                </div>
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium mb-2">Email</label>
-                <Input type="email" placeholder="john@company.com" />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium mb-2">Company</label>
-                <Input placeholder="Your Company Name" />
-              </div>
-              
-              <div>
-                <label className="block text-sm font-medium mb-2">Message</label>
-                <Textarea 
-                  placeholder="Tell us about your automation needs..." 
-                  className="min-h-[120px]"
-                />
-              </div>
-              
-              <Button variant="hero" size="lg" className="w-full">
-                Send Message
-              </Button>
-            </form>
-          </div>
+          <ContactForm />
 
           {/* Contact Options */}
           <div className="space-y-8">
@@ -70,7 +29,12 @@ const PricingContact = () => {
               <p className="text-muted-foreground mb-6">
                 Schedule a 30-minute call to discuss your business needs and get personalized automation recommendations.
               </p>
-              <Button variant="cta" size="lg" className="w-full mb-4">
+              <Button 
+                variant="cta" 
+                size="lg" 
+                className="w-full mb-4"
+                onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+              >
                 Schedule Free Call
               </Button>
               <div className="text-sm text-muted-foreground text-center">
@@ -105,7 +69,12 @@ const PricingContact = () => {
               <p className="mb-6 opacity-90">
                 Join 250+ businesses that have already transformed their operations with our solutions.
               </p>
-              <Button variant="secondary" size="lg" className="bg-white text-primary hover:bg-white/90">
+              <Button 
+                variant="secondary" 
+                size="lg" 
+                className="bg-white text-primary hover:bg-white/90"
+                onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+              >
                 Start Your Automation Journey
               </Button>
             </div>

@@ -7,7 +7,7 @@ const Navigation = () => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <div className="w-8 h-8 bg-gradient-primary rounded-lg"></div>
+            <img src="/logo.png" alt="AI Solutions Logo" className="w-8 h-8" />
             <span className="text-2xl font-bold">
               AI<span className="gradient-text">Solutions</span>
             </span>
@@ -32,7 +32,12 @@ const Navigation = () => {
           </div>
 
           <div className="flex items-center space-x-4">
-            <Button variant="hero" size="lg" className="hidden md:inline-flex">
+            <Button 
+              variant="hero" 
+              size="lg" 
+              className="hidden md:inline-flex"
+              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+            >
               Book a Call
             </Button>
             <Button variant="ghost" size="icon" className="md:hidden">
