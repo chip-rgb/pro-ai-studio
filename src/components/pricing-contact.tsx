@@ -50,7 +50,7 @@ const PricingContact = () => {
                   <Mail className="w-5 h-5 text-primary mr-3" />
                   <div>
                     <div className="font-medium">Email</div>
-                    <div className="text-muted-foreground">hello@aisolutions4you.com</div>
+                    <div className="text-muted-foreground">aisolutions963@gmail.com</div>
                   </div>
                 </div>
                 

@@ -38,7 +38,7 @@ const ContactForm = () => {
           from_email: formData.email,
           company: formData.company,
           message: formData.message,
-          to_email: 'hello@aisolutions4you.com'
+          to_email: 'aisolutions963@gmail.com'
         },
         'your_public_key' // Replace with your EmailJS public key
       );
@@ -59,7 +59,7 @@ const ContactForm = () => {
     } catch (error) {
       toast({
         title: "Error sending message",
-        description: "Please try again or contact us directly at hello@aisolutions4you.com",
+        description: "Please try again or contact us directly at aisolutions963@gmail.com",
         variant: "destructive",
       });
     } finally {
