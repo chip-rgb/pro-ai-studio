@@ -116,11 +116,24 @@ const ProductsSection = () => {
 
         <div className="text-center mt-12">
           <p className="text-muted-foreground mb-6">
-            Need a custom solution? We can build exactly what your business needs.
+            Need a custom solution? Browse our complete product catalog and request tailored automation for your business.
           </p>
-          <Button variant="outline" size="lg">
-            Request Custom Quote
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              variant="hero" 
+              size="lg"
+              onClick={() => window.location.href = '/shop'}
+            >
+              Browse All Products
+            </Button>
+            <Button 
+              variant="outline" 
+              size="lg"
+              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+            >
+              Request Custom Quote
+            </Button>
+          </div>
         </div>
       </div>
     </section>

@@ -20,8 +20,8 @@ const Navigation = () => {
             <a href="#services" className="text-muted-foreground hover:text-primary transition-colors">
               Services
             </a>
-            <a href="#products" className="text-muted-foreground hover:text-primary transition-colors">
-              Products
+            <a href="/shop" className="text-muted-foreground hover:text-primary transition-colors">
+              Shop
             </a>
             <a href="#pricing" className="text-muted-foreground hover:text-primary transition-colors">
               Pricing

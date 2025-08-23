@@ -1,4 +1,4 @@
-import { Mail, Phone, MapPin } from "lucide-react";
+import { Mail } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -19,11 +19,7 @@ const Footer = () => {
             <div className="space-y-2 text-sm">
               <div className="flex items-center text-muted-foreground">
                 <Mail className="w-4 h-4 mr-2" />
-                hello@aisolutions4you.com
-              </div>
-              <div className="flex items-center text-muted-foreground">
-                <Phone className="w-4 h-4 mr-2" />
-                +1 (555) 123-4567
+                aisolutions963@gmail.com
               </div>
             </div>
           </div>
@@ -70,9 +66,9 @@ const Footer = () => {
               © 2024 AI Solutions. All rights reserved.
             </div>
             <div className="flex space-x-6 text-sm text-muted-foreground">
-              <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-primary transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-primary transition-colors">Cookie Policy</a>
+              <a href="/privacy" className="hover:text-primary transition-colors">Privacy Policy</a>
+              <a href="/terms" className="hover:text-primary transition-colors">Terms of Service</a>
+              <a href="/privacy" className="hover:text-primary transition-colors">Cookie Policy</a>
             </div>
           </div>
         </div>

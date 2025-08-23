@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Calendar, Mail, Phone } from "lucide-react";
+import { Calendar, Mail } from "lucide-react";
 import ContactForm from "./contact-form";
 
 const PricingContact = () => {
@@ -54,13 +54,6 @@ const PricingContact = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-center">
-                  <Phone className="w-5 h-5 text-primary mr-3" />
-                  <div>
-                    <div className="font-medium">Phone</div>
-                    <div className="text-muted-foreground">+1 (555) 123-4567</div>
-                  </div>
-                </div>
               </div>
             </div>
 
