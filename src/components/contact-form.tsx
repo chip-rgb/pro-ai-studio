@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from "@emailjs/browser";
@@ -13,6 +14,7 @@ const ContactForm = () => {
     lastName: "",
     email: "",
     company: "",
+    product: "",
     message: ""
   });
   const { toast } = useToast();
@@ -54,6 +56,7 @@ const ContactForm = () => {
         lastName: "",
         email: "",
         company: "",
+        product: "",
         message: ""
       });
     } catch (error) {
@@ -118,6 +121,23 @@ const ContactForm = () => {
             value={formData.company}
             onChange={handleChange}
           />
+        </div>
+        
+        <div>
+          <label className="block text-sm font-medium mb-2">Product Interest</label>
+          <Select value={formData.product} onValueChange={(value) => setFormData({...formData, product: value})}>
+            <SelectTrigger>
+              <SelectValue placeholder="Select a product or service" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="consultation">Book a Consultation</SelectItem>
+              <SelectItem value="ai-chatbot">AI Chatbot Integration - $299</SelectItem>
+              <SelectItem value="lead-generation">Lead Generation Automation - $399</SelectItem>
+              <SelectItem value="email-automation">Email Follow-up Automation - $249</SelectItem>
+              <SelectItem value="data-syncing">Data Syncing Solutions - $199</SelectItem>
+              <SelectItem value="custom">Custom Solution</SelectItem>
+            </SelectContent>
+          </Select>
         </div>
         
         <div>

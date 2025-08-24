@@ -119,11 +119,8 @@ const Shop = () => {
             Choose from our ready-to-deploy automation products or request a custom solution tailored to your business needs.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button variant="hero" size="lg">
-              Browse Products
-            </Button>
             <Button 
-              variant="outline" 
+              variant="hero" 
               size="lg"
               onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
             >
@@ -195,19 +192,14 @@ const Shop = () => {
                   ))}
                 </ul>
 
-                <div className="flex gap-3">
-                  <Button 
-                    variant={product.popular ? "hero" : "premium"} 
-                    className="flex-1"
-                    onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
-                  >
-                    Get Started
-                    <ArrowRight className="ml-2 w-4 h-4" />
-                  </Button>
-                  <Button variant="outline" size="default">
-                    Learn More
-                  </Button>
-                </div>
+                <Button 
+                  variant={product.popular ? "hero" : "premium"} 
+                  className="w-full"
+                  onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+                >
+                  Get Started
+                  <ArrowRight className="ml-2 w-4 h-4" />
+                </Button>
               </div>
             ))}
           </div>

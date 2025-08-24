@@ -47,7 +47,28 @@ const FreeGuideSection = () => {
                   47-page comprehensive guide
                 </div>
                 
-                <Button variant="hero" size="xl" className="w-full">
+                <Button 
+                  variant="hero" 
+                  size="xl" 
+                  className="w-full"
+                  onClick={async () => {
+                    try {
+                      await fetch('https://hook.eu2.make.com/a5drq12s43m98moybfy7bs6ig8kavgpm', {
+                        method: 'POST',
+                        headers: {
+                          'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                          timestamp: new Date().toISOString(),
+                          action: 'download_guide',
+                          source: 'website'
+                        })
+                      });
+                    } catch (error) {
+                      console.log('Webhook call failed:', error);
+                    }
+                  }}
+                >
                   <Download className="mr-2" />
                   Download the Free Guide
                 </Button>
