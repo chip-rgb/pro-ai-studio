@@ -1,7 +1,12 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Download, CheckCircle } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 const FreeGuideSection = () => {
+  const [isDownloading, setIsDownloading] = useState(false);
+  const { toast } = useToast();
+  
   const benefits = [
     "Identify hidden inefficiencies costing you thousands",
     "Step-by-step process optimization framework", 
@@ -51,9 +56,11 @@ const FreeGuideSection = () => {
                   variant="hero" 
                   size="xl" 
                   className="w-full"
+                  disabled={isDownloading}
                   onClick={async () => {
+                    setIsDownloading(true);
                     try {
-                      await fetch('https://hook.eu2.make.com/a5drq12s43m98moybfy7bs6ig8kavgpm', {
+                      const response = await fetch('https://hook.eu2.make.com/a5drq12s43m98moybfy7bs6ig8kavgpm', {
                         method: 'POST',
                         headers: {
                           'Content-Type': 'application/json',
@@ -64,13 +71,51 @@ const FreeGuideSection = () => {
                           source: 'website'
                         })
                       });
+
+                      if (response.ok) {
+                        // Check if the response contains a file or download link
+                        const contentType = response.headers.get('content-type');
+                        
+                        if (contentType && contentType.includes('application/pdf')) {
+                          // Direct PDF download
+                          const blob = await response.blob();
+                          const url = window.URL.createObjectURL(blob);
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = 'AiSolutions-Business-Automation-Guide.pdf';
+                          document.body.appendChild(a);
+                          a.click();
+                          window.URL.revokeObjectURL(url);
+                          document.body.removeChild(a);
+                          
+                          toast({
+                            title: "Download started!",
+                            description: "Your free guide is downloading now.",
+                          });
+                        } else {
+                          // Webhook processed, show success message
+                          toast({
+                            title: "Guide requested!",
+                            description: "Check your email - we'll send you the download link within a few minutes.",
+                          });
+                        }
+                      } else {
+                        throw new Error('Failed to process request');
+                      }
                     } catch (error) {
-                      console.log('Webhook call failed:', error);
+                      console.log('Download failed:', error);
+                      toast({
+                        title: "Download temporarily unavailable",
+                        description: "Please contact us at aisolutions963@gmail.com to get your free guide.",
+                        variant: "destructive",
+                      });
+                    } finally {
+                      setIsDownloading(false);
                     }
                   }}
                 >
                   <Download className="mr-2" />
-                  Download the Free Guide
+                  {isDownloading ? "Processing..." : "Download the Free Guide"}
                 </Button>
                 
                 <div className="text-xs text-muted-foreground mt-3">
