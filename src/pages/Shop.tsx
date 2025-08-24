@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
+import ContactForm from "@/components/contact-form";
 import { 
   Bot, 
   UserPlus, 
@@ -230,21 +231,23 @@ const Shop = () => {
             ))}
           </div>
 
-          <div className="text-center">
-            <div className="bg-gradient-primary text-white rounded-2xl p-8 max-w-2xl mx-auto animate-glow">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+            <div className="bg-gradient-primary text-white rounded-2xl p-8 animate-glow">
               <h3 className="text-2xl font-bold mb-4">Ready to Transform Your Business?</h3>
               <p className="mb-6 opacity-90">
-                Book a free consultation to discuss your specific automation needs and get a custom quote.
+                Book a free consultation to discuss your specific automation needs and get a custom quote, or order one of our ready-to-deploy products directly.
               </p>
               <Button 
                 variant="secondary" 
                 size="lg" 
-                className="bg-white text-primary hover:bg-white/90"
+                className="bg-white text-primary hover:bg-white/90 w-full"
                 onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
               >
                 Schedule Free Consultation
               </Button>
             </div>
+            
+            <ContactForm />
           </div>
         </div>
       </section>
