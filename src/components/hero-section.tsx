@@ -12,28 +12,43 @@ const HeroSection = () => {
       <div className="container mx-auto text-center relative z-10">
         <div className="animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Stop wasting Time and Money.
+            Are You Losing <span className="gradient-text">$25,000+</span> Per Year
             <br />
-            <span className="gradient-text">Automate your Workflow.</span>
+            To Manual Tasks?
           </h1>
           
-          <p className="text-xl md:text-2xl text-muted-foreground mb-12 max-w-4xl mx-auto leading-relaxed">
-            We help medium businesses save{" "}
-            <span className="text-primary font-semibold">$18,500/year</span> by automating manual 
-            workflows using AI and automation tools.
+          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
+            Most businesses waste <span className="text-primary font-semibold">40+ hours per week</span> on repetitive tasks that AI can do in minutes.
+            <br />
+            <span className="text-white font-semibold">We've already saved 250+ businesses $27M+ in just 12 months.</span>
           </p>
+          
+          <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-6 mb-8 max-w-2xl mx-auto">
+            <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Automation Audit ($500 Value)</p>
+            <p className="text-muted-foreground text-sm">
+              We'll identify exactly where you're bleeding money and show you how to save $18,500+ annually
+            </p>
+          </div>
 
           <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
-            <Button variant="hero" size="xl" className="animate-glow">
-              Get the Free Guide
+            <Button 
+              variant="hero" 
+              size="xl" 
+              className="animate-glow"
+              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+            >
+              Get My FREE $500 Audit Now
               <ArrowRight className="ml-2" />
             </Button>
             <Button 
-              variant="cta" 
+              variant="outline" 
               size="xl"
-              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+              onClick={() => {
+                const element = document.getElementById('free-guide');
+                element?.scrollIntoView({ behavior: 'smooth' });
+              }}
             >
-              Book a Consultation
+              Download Free Guide (No Email Required)
             </Button>
           </div>
         </div>

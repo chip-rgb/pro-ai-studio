@@ -4,46 +4,63 @@ import { Zap, Shield, Gauge, ArrowRight } from "lucide-react";
 const ProductsSection = () => {
   const products = [
     {
-      name: "AutoFlow Pro",
-      description: "Enterprise-grade workflow automation platform with AI-powered process optimization.",
-      price: "Starting at $299/mo",
+      name: "Quick Start Automation",
+      description: "Get 3 high-impact automations that save $500+ monthly. Perfect for testing the waters.",
+      price: "$297",
+      originalPrice: "$797",
+      savings: "Save $2,400+ annually",
+      duration: "Done in 7 days",
       features: [
-        "Unlimited workflow automation",
-        "AI-powered optimization",
-        "Advanced analytics dashboard",
-        "24/7 priority support",
-        "Custom integrations"
+        "Email automation that saves 10 hours/week",
+        "Lead capture system (converts 40% better)",
+        "Basic reporting dashboard",
+        "1 training session included",
+        "30-day support"
       ],
       icon: Zap,
-      popular: false
+      popular: false,
+      cta: "Start Saving Money"
     },
     {
-      name: "Business Intelligence Suite",
-      description: "Comprehensive analytics and reporting platform to drive data-driven decisions.",
-      price: "Starting at $199/mo", 
+      name: "Business Growth Suite",
+      description: "Complete automation overhaul. The sweet spot for most businesses wanting serious results.",
+      price: "$1,497",
+      originalPrice: "$3,997", 
+      savings: "Save $18,500+ annually",
+      duration: "Done in 21 days",
       features: [
-        "Real-time analytics",
-        "Custom reporting",
-        "Predictive insights",
-        "Data visualization",
-        "API access"
+        "Everything in Quick Start +",
+        "Advanced workflow automation (saves 25+ hrs/week)",
+        "AI-powered customer service bot",
+        "Sales pipeline automation",
+        "Advanced analytics & reporting",
+        "3 months support & optimization",
+        "Weekly strategy calls"
       ],
       icon: Gauge,
-      popular: true
+      popular: true,
+      cta: "Transform My Business"
     },
     {
-      name: "Security Automation Hub",
-      description: "Advanced security automation tools to protect your business operations.",
-      price: "Starting at $399/mo",
+      name: "Enterprise Domination",
+      description: "White-glove service for businesses serious about scaling. We build everything custom.",
+      price: "$4,997",
+      originalPrice: "$12,997",
+      savings: "Save $50,000+ annually", 
+      duration: "Done in 45 days",
       features: [
-        "Threat detection & response",
-        "Automated compliance",
-        "Security monitoring",
-        "Incident management",
-        "Risk assessment"
+        "Everything in Growth Suite +",
+        "Custom AI solutions built for your business",
+        "Advanced security & compliance automation", 
+        "Multi-department integration",
+        "Dedicated automation specialist",
+        "6 months premium support",
+        "Quarterly optimization reviews",
+        "Priority 24/7 support"
       ],
       icon: Shield,
-      popular: false
+      popular: false,
+      cta: "Scale to 8 Figures"
     }
   ];
 
@@ -52,11 +69,14 @@ const ProductsSection = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="gradient-text">Products</span>
+            Choose Your <span className="gradient-text">Profit Boost</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Powerful software solutions designed to automate, optimize, and secure your business operations.
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
+            Every package pays for itself in the first 30 days. Pick the one that matches your growth goals.
           </p>
+          <div className="bg-primary/10 border border-primary/20 rounded-xl p-4 max-w-2xl mx-auto">
+            <p className="text-primary font-semibold">🎯 100% Money-Back Guarantee: If you don't save at least 3x your investment in 90 days, we refund everything.</p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -71,8 +91,8 @@ const ProductsSection = () => {
             >
               {product.popular && (
                 <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-                  <div className="bg-gradient-primary text-white px-4 py-1 rounded-full text-sm font-semibold">
-                    Most Popular
+                  <div className="bg-gradient-primary text-white px-6 py-2 rounded-full text-sm font-bold animate-pulse">
+                    🔥 MOST POPULAR - BEST VALUE
                   </div>
                 </div>
               )}
@@ -85,11 +105,23 @@ const ProductsSection = () => {
                 </div>
                 
                 <h3 className="text-2xl font-bold mb-3">{product.name}</h3>
-                <p className="text-muted-foreground mb-4 leading-relaxed">
+                <p className="text-muted-foreground mb-6 leading-relaxed">
                   {product.description}
                 </p>
-                <div className="text-3xl font-bold gradient-text mb-6">
-                  {product.price}
+                
+                <div className="mb-4">
+                  <div className="text-sm text-muted-foreground line-through mb-1">
+                    Was {product.originalPrice}
+                  </div>
+                  <div className="text-4xl font-bold gradient-text mb-2">
+                    {product.price}
+                  </div>
+                  <div className="text-primary font-semibold text-sm mb-2">
+                    {product.savings}
+                  </div>
+                  <div className="text-accent text-sm font-medium">
+                    ⚡ {product.duration}
+                  </div>
                 </div>
               </div>
 
@@ -106,33 +138,43 @@ const ProductsSection = () => {
                 variant={product.popular ? "hero" : "premium"} 
                 className="w-full"
                 size="lg"
+                onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
               >
-                Get Started
+                {product.cta}
                 <ArrowRight className="ml-2" />
               </Button>
             </div>
           ))}
         </div>
 
-        <div className="text-center mt-12">
-          <p className="text-muted-foreground mb-6">
-            Need a custom solution? Browse our complete product catalog and request tailored automation for your business.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              variant="hero" 
-              size="lg"
-              onClick={() => window.location.href = '/shop'}
-            >
-              Browse All Products
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
-            >
-              Request Custom Quote
-            </Button>
+        <div className="text-center mt-16">
+          <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-8 max-w-3xl mx-auto mb-8">
+            <h3 className="text-2xl font-bold mb-4">Still Not Sure Which One Is Right?</h3>
+            <p className="text-muted-foreground mb-6">
+              Book a free 15-minute strategy call. We'll analyze your business and recommend the perfect package.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                variant="hero" 
+                size="lg"
+                onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+              >
+                Get My Custom Recommendation (FREE)
+              </Button>
+              <Button 
+                variant="outline" 
+                size="lg"
+                onClick={() => window.location.href = '/shop'}
+              >
+                See More Solutions
+              </Button>
+            </div>
+          </div>
+          
+          <div className="text-center">
+            <p className="text-sm text-muted-foreground">
+              ⭐ Rated 4.9/5 by 250+ businesses • 💰 $27M+ saved for clients • 🏆 90-day money-back guarantee
+            </p>
           </div>
         </div>
       </div>
