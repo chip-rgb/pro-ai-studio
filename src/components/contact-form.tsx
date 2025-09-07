@@ -5,7 +5,6 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { MessageCircle } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import emailjs from "@emailjs/browser";
 
 const ContactForm = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -31,34 +30,41 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
-      // EmailJS configuration - you'll need to set up your EmailJS account
-      await emailjs.send(
-        'service_aisolutions', // Replace with your EmailJS service ID
-        'template_contact', // Replace with your EmailJS template ID
-        {
-          from_name: `${formData.firstName} ${formData.lastName}`,
-          from_email: formData.email,
-          company: formData.company,
-          message: formData.message,
-          to_email: 'aisolutions963@gmail.com'
+      const response = await fetch('https://hook.eu2.make.com/d2817dbpjm6c6mnuj8wfoyay3r0lqvvc', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
         },
-        'your_public_key' // Replace with your EmailJS public key
-      );
-
-      toast({
-        title: "Message sent!",
-        description: "Thank you for your message. We'll get back to you within 24 hours.",
+        body: JSON.stringify({
+          firstName: formData.firstName,
+          lastName: formData.lastName,
+          email: formData.email,
+          company: formData.company,
+          product: formData.product,
+          message: formData.message,
+          timestamp: new Date().toISOString(),
+          type: 'contact_form'
+        })
       });
 
-      // Reset form
-      setFormData({
-        firstName: "",
-        lastName: "",
-        email: "",
-        company: "",
-        product: "",
-        message: ""
-      });
+      if (response.ok) {
+        toast({
+          title: "Message sent!",
+          description: "Thank you for your message. We'll get back to you within 24 hours.",
+        });
+
+        // Reset form
+        setFormData({
+          firstName: "",
+          lastName: "",
+          email: "",
+          company: "",
+          product: "",
+          message: ""
+        });
+      } else {
+        throw new Error('Failed to send message');
+      }
     } catch (error) {
       toast({
         title: "Error sending message",
@@ -131,10 +137,9 @@ const ContactForm = () => {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="consultation">Book a Consultation</SelectItem>
-              <SelectItem value="ai-chatbot">AI Chatbot Integration - $299</SelectItem>
-              <SelectItem value="lead-generation">Lead Generation Automation - $399</SelectItem>
-              <SelectItem value="email-automation">Email Follow-up Automation - $249</SelectItem>
-              <SelectItem value="data-syncing">Data Syncing Solutions - $199</SelectItem>
+              <SelectItem value="quick-start">Quick Start Automation - $297</SelectItem>
+              <SelectItem value="business-growth">Business Growth Suite - $1,497</SelectItem>
+              <SelectItem value="enterprise">Enterprise Domination - $4,997</SelectItem>
               <SelectItem value="custom">Custom Solution</SelectItem>
             </SelectContent>
           </Select>

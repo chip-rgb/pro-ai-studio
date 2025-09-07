@@ -14,11 +14,11 @@ const FreeGuideSection = () => {
   const { toast } = useToast();
   
   const benefits = [
-    "Find the 5 most expensive manual tasks killing your profits",
-    "Copy-paste automation templates that save $2,000+ per month", 
-    "Case study: How we saved one client $47,000 in 6 months",
-    "The 10-minute ROI calculator (reveals your exact savings potential)",
-    "Done-for-you automation checklist (no tech skills needed)"
+    "Identify the most profitable automation opportunities in your business",
+    "Ready-to-use automation templates and workflows", 
+    "Real-world case studies from successful implementations",
+    "ROI calculator to estimate your potential savings",
+    "Step-by-step implementation checklist"
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,13 +81,13 @@ const FreeGuideSection = () => {
       <div className="container mx-auto">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Get The <span className="gradient-text">$25,000 Savings Blueprint</span> (FREE)
+            Get The <span className="gradient-text">Business Automation Blueprint</span> (FREE)
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            <span className="text-primary font-semibold">1,247 business owners</span> have used this guide to find an average of <span className="text-white font-semibold">$31,200 in annual savings</span>
+            Discover the exact strategies successful businesses use to <span className="text-primary font-semibold">eliminate manual tasks</span> and <span className="text-white font-semibold">boost profitability</span>
           </p>
           <div className="bg-primary/10 border border-primary/20 rounded-xl p-4 mb-12 max-w-2xl mx-auto">
-            <p className="text-primary font-semibold">⏰ Limited Time: Includes FREE ROI Calculator ($200 Value)</p>
+            <p className="text-primary font-semibold">✅ Includes: Step-by-step implementation guide + ROI calculator</p>
           </div>
 
           <div className="bg-card border border-border/50 rounded-2xl p-8 md:p-12 glass-effect hover-lift mb-8">
@@ -105,14 +105,16 @@ const FreeGuideSection = () => {
               </div>
               
               <div className="space-y-6">
-                <div className="w-40 h-52 bg-gradient-primary rounded-lg mx-auto mb-6 flex items-center justify-center animate-glow">
-                  <div className="text-white font-bold text-lg text-center">
-                    $25K<br/>SAVINGS<br/>BLUEPRINT
-                  </div>
+                <div className="w-40 h-52 mx-auto mb-6 overflow-hidden rounded-lg shadow-lg animate-glow">
+                  <img 
+                    src="/lovable-uploads/8f255dc7-4b23-4d45-bdfc-3a84bd81158e.png" 
+                    alt="Stop the Hidden Leaks - Business Automation Guide Cover"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
                 
                 <div className="text-sm text-muted-foreground mb-4">
-                  52-page step-by-step guide + ROI calculator
+                  Complete implementation guide + ROI calculator
                 </div>
 
                 <div className="space-y-4">
@@ -175,7 +177,7 @@ const FreeGuideSection = () => {
 
           <div className="text-center">
             <p className="text-muted-foreground">
-              ✅ Trusted by 1,247+ business owners • ⭐⭐⭐⭐⭐ 4.9/5 rating • 💰 Average savings: $31,200/year
+              ✅ Trusted by business owners nationwide • ⭐ Professional automation solutions • 💰 Proven results
             </p>
           </div>
         </div>
