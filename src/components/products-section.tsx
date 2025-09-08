@@ -72,10 +72,10 @@ const ProductsSection = () => {
             Choose Your <span className="gradient-text">Profit Boost</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Every package pays for itself in the first 30 days. Pick the one that matches your growth goals.
+            Professional automation packages designed to streamline your business operations and increase efficiency.
           </p>
-          <div className="bg-primary/10 border border-primary/20 rounded-xl p-4 max-w-2xl mx-auto">
-            <p className="text-primary font-semibold">🎯 100% Money-Back Guarantee: If you don't save at least 3x your investment in 90 days, we refund everything.</p>
+          <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 max-w-3xl mx-auto">
+            <p className="text-orange-500 font-semibold text-center">⚠️ Important: Additional costs may apply based on your technology stack and required third-party subscriptions (APIs, tools, etc.)</p>
           </div>
         </div>
 
@@ -173,7 +173,7 @@ const ProductsSection = () => {
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              ⭐ Rated 4.9/5 by 250+ businesses • 💰 $27M+ saved for clients • 🏆 90-day money-back guarantee
+              🏆 Professional automation solutions • ⚡ Quick implementation • 🎯 Custom tailored to your needs
             </p>
           </div>
         </div>

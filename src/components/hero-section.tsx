@@ -20,11 +20,11 @@ const HeroSection = () => {
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
             Most businesses waste <span className="text-primary font-semibold">40+ hours per week</span> on repetitive tasks that AI can do in minutes.
             <br />
-            <span className="text-white font-semibold">We've already saved 250+ businesses $27M+ in just 12 months.</span>
+            <span className="text-white font-semibold">Discover how to automate your business operations efficiently.</span>
           </p>
           
           <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-6 mb-8 max-w-2xl mx-auto">
-            <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Automation Audit ($500 Value)</p>
+            <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Automation Audit ($50 Value)</p>
             <p className="text-muted-foreground text-sm">
               We'll identify exactly where you're bleeding money and show you how to save $18,500+ annually
             </p>
@@ -37,7 +37,7 @@ const HeroSection = () => {
               className="animate-glow"
               onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
             >
-              Get My FREE $500 Audit Now
+              Get My FREE $50 Audit Now
               <ArrowRight className="ml-2" />
             </Button>
             <Button 
@@ -48,7 +48,7 @@ const HeroSection = () => {
                 element?.scrollIntoView({ behavior: 'smooth' });
               }}
             >
-              Download Free Guide (No Email Required)
+              Download Free Guide
             </Button>
           </div>
         </div>

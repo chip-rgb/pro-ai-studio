@@ -3,6 +3,9 @@ import { Badge } from "@/components/ui/badge";
 import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import ContactForm from "@/components/contact-form";
+import automationDashboard from "@/assets/automation-dashboard.jpg";
+import chatbotMockup from "@/assets/chatbot-mockup.jpg";
+import emailAutomation from "@/assets/email-automation.jpg";
 import { 
   Bot, 
   UserPlus, 
@@ -33,7 +36,8 @@ const Shop = () => {
       ],
       icon: Bot,
       popular: true,
-      badge: "Most Popular"
+      badge: "Most Popular",
+      image: chatbotMockup
     },
     {
       id: 2,
@@ -44,13 +48,12 @@ const Shop = () => {
       features: [
         "Automated lead capture forms",
         "Lead scoring & qualification",
-        "CRM integration",
-        "Follow-up sequence automation",
-        "A/B testing capabilities",
-        "ROI tracking & analytics"
+        "Email integration setup",
+        "Basic analytics dashboard"
       ],
       icon: UserPlus,
-      popular: false
+      popular: false,
+      image: automationDashboard
     },
     {
       id: 3,
@@ -67,7 +70,8 @@ const Shop = () => {
         "Performance analytics"
       ],
       icon: Mail,
-      popular: false
+      popular: false,
+      image: emailAutomation
     },
     {
       id: 4,
@@ -77,14 +81,13 @@ const Shop = () => {
       duration: "1-3 weeks delivery",
       features: [
         "Real-time data synchronization",
-        "Multi-platform integration",
         "Error handling & monitoring",
         "Data validation & cleansing",
-        "Scheduled sync operations",
-        "Backup & recovery systems"
+        "Scheduled sync operations"
       ],
       icon: RefreshCw,
-      popular: false
+      popular: false,
+      image: automationDashboard
     }
   ];
 
@@ -138,9 +141,12 @@ const Shop = () => {
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
               Ready-to-Deploy <span className="gradient-text">Products</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Professional automation solutions that can be implemented quickly and customized for your business.
-            </p>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-6">
+            Professional automation solutions that can be implemented quickly and customized for your business.
+          </p>
+          <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 max-w-3xl mx-auto">
+            <p className="text-orange-500 font-semibold text-center">⚠️ Important: Additional costs may apply based on your technology stack and required third-party subscriptions (APIs, tools, etc.)</p>
+          </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
@@ -177,6 +183,14 @@ const Shop = () => {
                       {product.duration}
                     </div>
                   </div>
+                </div>
+
+                <div className="w-full h-32 bg-muted rounded-lg mb-4 overflow-hidden">
+                  <img 
+                    src={product.image} 
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                  />
                 </div>
 
                 <h3 className="text-2xl font-bold mb-3">{product.name}</h3>
