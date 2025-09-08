@@ -137,7 +137,10 @@ const ContactForm = () => {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="consultation">Book a Consultation</SelectItem>
-              <SelectItem value="quick-start">Quick Start Automation - $297</SelectItem>
+              <SelectItem value="quick-start">AI chat bot integration - $299</SelectItem>
+              <SelectItem value="business-growth">Leads generation automation - $399</SelectItem>
+              <SelectItem value="business-growth">Data syncing solutions - $299</SelectItem>
+              <SelectItem value="business-growth">Email follow-up automation - $249</SelectItem>
               <SelectItem value="business-growth">Business Growth Suite - $1,497</SelectItem>
               <SelectItem value="enterprise">Enterprise Domination - $4,997</SelectItem>
               <SelectItem value="custom">Custom Solution</SelectItem>
