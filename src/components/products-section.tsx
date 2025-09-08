@@ -6,7 +6,7 @@ const ProductsSection = () => {
     {
       name: "Quick Start Automation",
       description: "Get 3 high-impact automations that save $500+ monthly. Perfect for testing the waters.",
-      price: "$297",
+      price: "$497",
       originalPrice: "$797",
       savings: "Save $2,400+ annually",
       duration: "Done in 7 days",
