@@ -8,6 +8,7 @@ import ChatWidget from "@/components/chat-widget";
 import automationDashboard from "@/assets/automation-dashboard.jpg";
 import chatbotMockup from "@/assets/chatbot-mockup.jpg";
 import emailAutomation from "@/assets/email-automation.jpg";
+import dataSyncDashboard from "@/assets/data-sync-dashboard.jpg";
 import { 
   Bot, 
   UserPlus, 
@@ -89,7 +90,7 @@ const Shop = () => {
       ],
       icon: RefreshCw,
       popular: false,
-      image: automationDashboard
+      image: dataSyncDashboard
     }
   ];
 
