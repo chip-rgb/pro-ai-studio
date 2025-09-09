@@ -1,4 +1,1 @@
-<script type="text/javascript">
-  // Redirect all paths to index.html
-  window.location.href = '/';
-</script>
+/*    /index.html   200
