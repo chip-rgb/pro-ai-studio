@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Menu } from "lucide-react";
+import ThemeToggle from "@/components/theme-toggle";
 
 const Navigation = () => {
   return (
@@ -38,6 +39,7 @@ const Navigation = () => {
           </div>
 
           <div className="flex items-center space-x-4">
+            <ThemeToggle />
             <Button 
               variant="hero" 
               size="lg" 
