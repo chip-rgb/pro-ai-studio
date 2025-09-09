@@ -12,7 +12,7 @@ const HeroSection = () => {
       <div className="container mx-auto text-center relative z-10">
         <div className="animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Are You Losing <span className="gradient-text">$25,000+</span> Per Year
+            Are You Losing <span className="gradient-text">40%+</span> Efficiency
             <br />
             To Manual Tasks?
           </h1>
@@ -26,7 +26,7 @@ const HeroSection = () => {
           <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-6 mb-8 max-w-2xl mx-auto">
             <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Automation Audit ($50 Value)</p>
             <p className="text-muted-foreground text-sm">
-              We'll identify exactly where you're bleeding money and show you how to save $18,500+ annually
+              We'll identify exactly where you're bleeding money and show you how to cut 30%+ costs annually
             </p>
           </div>
 
@@ -67,8 +67,8 @@ const HeroSection = () => {
             <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
               <DollarSign className="w-6 h-6 text-accent" />
             </div>
-            <div className="text-3xl font-bold mb-2">$27M+</div>
-            <div className="text-muted-foreground text-sm">Client Savings</div>
+            <div className="text-3xl font-bold mb-2">45%+</div>
+            <div className="text-muted-foreground text-sm">Cost Reduction</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">

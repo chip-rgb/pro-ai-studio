@@ -14,11 +14,11 @@ const FreeGuideSection = () => {
   const { toast } = useToast();
   
   const benefits = [
-    "Identify the most profitable automation opportunities in your business",
-    "Ready-to-use automation templates and workflows", 
-    "Real-world case studies from successful implementations",
-    "ROI calculator to estimate your potential savings",
-    "Step-by-step implementation checklist"
+    "Spot time and energy drains you didn't know existed",
+    "Eliminate wasteful workflows with automation", 
+    "Reclaim focus and profit",
+    "Clear, actionable steps designed for leaders",
+    "Simple automation for smarter growth"
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,13 +81,15 @@ const FreeGuideSection = () => {
       <div className="container mx-auto">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Get The <span className="gradient-text">Business Automation Blueprint</span> (FREE)
+            Discover the <span className="gradient-text">6 Leaks</span> Draining Your Business
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            Discover the exact strategies successful businesses use to <span className="text-primary font-semibold">eliminate manual tasks</span> and <span className="text-white font-semibold">boost profitability</span>
+            <span className="text-primary font-semibold">Stop the silent bleed.</span>
           </p>
-          <div className="bg-primary/10 border border-primary/20 rounded-xl p-4 mb-12 max-w-2xl mx-auto">
-            <p className="text-primary font-semibold">✅ Includes: Step-by-step implementation guide + ROI calculator</p>
+          <div className="bg-primary/10 border border-primary/20 rounded-xl p-6 mb-12 max-w-3xl mx-auto">
+            <p className="text-muted-foreground leading-relaxed">
+              Hidden inefficiencies cost you more than you realize. This free guide exposes six common "money leaks" holding your business back—and shows how to seal them with simple, scalable automation.
+            </p>
           </div>
 
           <div className="bg-card border border-border/50 rounded-2xl p-8 md:p-12 glass-effect hover-lift mb-8">
@@ -114,7 +116,7 @@ const FreeGuideSection = () => {
                 </div>
                 
                 <div className="text-sm text-muted-foreground mb-4">
-                  Complete implementation guide + ROI calculator
+                  Lean operations • Smart automation • Better profits
                 </div>
 
                 <div className="space-y-4">

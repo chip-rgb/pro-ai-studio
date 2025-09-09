@@ -35,12 +35,19 @@ const Navigation = () => {
             >
               Pricing
             </a>
-            <a 
-              href={window.location.pathname === '/shop' ? '/#contact' : '#contact'} 
+            <button 
+              onClick={() => {
+                const element = document.getElementById('contact');
+                if (element) {
+                  element.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  window.location.href = '/#contact';
+                }
+              }}
               className="text-muted-foreground hover:text-primary transition-colors"
             >
               Contact
-            </a>
+            </button>
           </div>
 
           <div className="flex items-center space-x-4">
