@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Menu } from "lucide-react";
 import ThemeToggle from "@/components/theme-toggle";
+import MobileMenu from "@/components/mobile-menu";
 
 const Navigation = () => {
   return (
@@ -48,9 +48,7 @@ const Navigation = () => {
             >
               Book a Call
             </Button>
-            <Button variant="ghost" size="icon" className="md:hidden">
-              <Menu className="h-6 w-6" />
-            </Button>
+            <MobileMenu />
           </div>
         </div>
       </div>

@@ -5,10 +5,10 @@ const ProductsSection = () => {
   const products = [
     {
       name: "Quick Start Automation",
-      description: "Get 3 high-impact automations that save $500+ monthly. Perfect for testing the waters.",
-      price: "$497",
-      originalPrice: "$797",
-      savings: "Save $2,400+ annually",
+      description: "Get 3 high-impact automations that save time and boost efficiency. Perfect for testing the waters.",
+      price: "$547",
+      originalPrice: "$607",
+      savings: "Save 30%+ on operational costs",
       duration: "Done in 7 days",
       features: [
         "Email automation that saves 10 hours/week",
@@ -24,9 +24,9 @@ const ProductsSection = () => {
     {
       name: "Business Growth Suite",
       description: "Complete automation overhaul. The sweet spot for most businesses wanting serious results.",
-      price: "$1,497",
-      originalPrice: "$3,997", 
-      savings: "Save $18,500+ annually",
+      price: "$1,647",
+      originalPrice: "$1,830", 
+      savings: "Save 50%+ on workflow costs",
       duration: "Done in 21 days",
       features: [
         "Everything in Quick Start +",
@@ -44,9 +44,9 @@ const ProductsSection = () => {
     {
       name: "Enterprise Domination",
       description: "White-glove service for businesses serious about scaling. We build everything custom.",
-      price: "$4,997",
-      originalPrice: "$12,997",
-      savings: "Save $50,000+ annually", 
+      price: "$5,497",
+      originalPrice: "$6,108",
+      savings: "Save 70%+ on operational overhead",
       duration: "Done in 45 days",
       features: [
         "Everything in Growth Suite +",

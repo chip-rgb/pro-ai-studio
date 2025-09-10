@@ -80,7 +80,7 @@ const Shop = () => {
       id: 4,
       name: "Data Syncing Solutions",
       description: "Seamless data synchronization between your platforms, ensuring accurate and up-to-date information across all systems.",
-      price: "Starting at $199",
+      price: "Starting at $299",
       duration: "1-3 weeks delivery",
       features: [
         "Real-time data synchronization",
