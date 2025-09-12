@@ -83,8 +83,8 @@ const ChatWidget = () => {
     setIsTyping(true);
 
     try {
-      // n8n webhook URL
-      const webhookUrl = 'https://n8n-ffnv.onrender.com/webhook-test/chatbot';
+      // Production n8n webhook URL
+      const webhookUrl = 'https://n8n-ffnv.onrender.com/webhook/chatbot';
       
       const requestBody = {
         message: currentMessage,
