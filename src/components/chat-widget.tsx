@@ -83,8 +83,8 @@ const ChatWidget = () => {
     setIsTyping(true);
 
     try {
-      // Replace with your actual n8n webhook URL
-      const webhookUrl = 'https://your-n8n-instance.com/webhook/chatbot';
+      // n8n webhook URL
+      const webhookUrl = 'https://n8n-ffnv.onrender.com/webhook-test/chatbot';
       
       const requestBody = {
         message: currentMessage,
