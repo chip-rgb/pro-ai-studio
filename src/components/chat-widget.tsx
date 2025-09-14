@@ -19,7 +19,7 @@ const ChatWidget = () => {
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "welcome",
-      text: "Hi! I'm your AiSolutions assistant. How can I help you with automation today? 🚀",
+      text: "Hi! I'm your AiSolutions assistant. How can I help you with automation today?",
       isBot: true,
       timestamp: new Date()
     }
@@ -58,12 +58,11 @@ const ChatWidget = () => {
   };
 
   const getConversationContext = () => {
-    // Get last 3 exchanges for context (6 messages total)
-    const recentMessages = messages.slice(-6);
-    return recentMessages.map(msg => ({
-      role: msg.isBot ? 'assistant' : 'user',
-      content: msg.text
-    }));
+    // Get last 3 exchanges for context, exclude welcome message
+    const recentMessages = messages.slice(-6).filter(msg => msg.id !== 'welcome');
+    return recentMessages.map(msg => 
+      `${msg.isBot ? 'Bot' : 'User'}: ${msg.text}`
+    ).join('\n');
   };
 
   const handleSendMessage = async () => {
@@ -92,6 +91,8 @@ const ChatWidget = () => {
         context: getConversationContext()
       };
 
+      console.log('Sending request:', requestBody);
+
       const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
@@ -100,11 +101,16 @@ const ChatWidget = () => {
         body: JSON.stringify(requestBody)
       });
 
+      console.log('Response status:', response.status);
+
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorText = await response.text();
+        console.error('Response error:', errorText);
+        throw new Error(`HTTP error! status: ${response.status} - ${errorText}`);
       }
 
       const data = await response.json();
+      console.log('Response data:', data);
       
       if (data.success && data.response) {
         const botResponse: Message = {
@@ -115,21 +121,34 @@ const ChatWidget = () => {
         };
         setMessages(prev => [...prev, botResponse]);
       } else {
-        throw new Error('Invalid response format');
+        throw new Error(data.error || 'Invalid response format');
       }
 
     } catch (error) {
       console.error('Chat error:', error);
       
+      // Determine specific error message
+      let errorMessage = "Sorry, I'm having trouble connecting. Please try again or contact us directly.";
+      
+      if (error instanceof Error) {
+        if (error.message.includes('400')) {
+          errorMessage = "There was an issue with the request. Please try again.";
+        } else if (error.message.includes('CORS')) {
+          errorMessage = "Connection blocked by security policy. Please contact support.";
+        } else if (error.message.includes('fetch')) {
+          errorMessage = "Unable to connect to chat service. Please check your connection.";
+        }
+      }
+      
       // Add error message to chat
-      const errorMessage: Message = {
+      const errorMessageObj: Message = {
         id: `error_${Date.now()}`,
-        text: "Sorry, I'm having trouble connecting. Please try again or contact us directly.",
+        text: errorMessage,
         isBot: true,
         timestamp: new Date(),
         error: true
       };
-      setMessages(prev => [...prev, errorMessage]);
+      setMessages(prev => [...prev, errorMessageObj]);
 
       toast({
         title: "Connection Error",
@@ -153,7 +172,7 @@ const ChatWidget = () => {
       <div className="fixed bottom-6 right-6 z-50">
         <Button
           onClick={() => setIsOpen(true)}
-          className="w-15 h-15 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110 animate-pulse"
+          className="w-15 h-15 rounded-full bg-gradient-to-br from-purple-600 to-blue-600 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-110"
           size="icon"
           aria-label="Open chat assistant"
         >
@@ -165,7 +184,7 @@ const ChatWidget = () => {
 
   return (
     <div className="fixed bottom-6 right-6 z-50">
-      <div className={`bg-card/90 backdrop-blur-md border border-border/50 rounded-xl shadow-2xl transition-all duration-300 animate-scale-in ${
+      <div className={`bg-card/90 backdrop-blur-md border border-border/50 rounded-xl shadow-2xl transition-all duration-300 ${
         isMinimized ? 'h-14' : 'h-[500px] w-[350px] md:w-80'
       } ${window.innerWidth < 768 ? 'fixed inset-4 w-auto h-auto' : ''}`}>
         {/* Header */}
@@ -175,7 +194,7 @@ const ChatWidget = () => {
               <MessageCircle className="w-5 h-5" />
             </div>
             <div>
-              <h3 className="font-semibold text-base">💬 AiSolutions Assistant</h3>
+              <h3 className="font-semibold text-base">AiSolutions Assistant</h3>
               <p className="text-xs opacity-90">Online • Powered by AI</p>
             </div>
           </div>
@@ -208,7 +227,7 @@ const ChatWidget = () => {
               {messages.map((msg) => (
                 <div
                   key={msg.id}
-                  className={`flex ${msg.isBot ? 'justify-start' : 'justify-end'} animate-fade-in`}
+                  className={`flex ${msg.isBot ? 'justify-start' : 'justify-end'}`}
                 >
                   <div
                     className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm shadow-sm transition-all duration-200 ${
@@ -227,7 +246,7 @@ const ChatWidget = () => {
                 </div>
               ))}
               {isTyping && (
-                <div className="flex justify-start animate-fade-in">
+                <div className="flex justify-start">
                   <div className="bg-gray-100 px-4 py-3 rounded-2xl rounded-bl-md shadow-sm">
                     <div className="flex items-center space-x-2">
                       <div className="flex space-x-1">
