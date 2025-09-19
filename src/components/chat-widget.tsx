@@ -88,7 +88,8 @@ const ChatWidget = () => {
       const requestBody = {
         message: currentMessage,
         sessionId: sessionId,
-        context: getConversationContext()
+        context: getConversationContext(),
+        timestamp: new Date().toISOString()
       };
 
       console.log('Sending request:', requestBody);
