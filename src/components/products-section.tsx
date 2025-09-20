@@ -4,63 +4,66 @@ import { Zap, Shield, Gauge, ArrowRight } from "lucide-react";
 const ProductsSection = () => {
   const products = [
     {
-      name: "Quick Start Automation",
-      description: "Get 3 high-impact automations that save time and boost efficiency. Perfect for testing the waters.",
-      price: "$547",
-      originalPrice: "$607",
-      savings: "Save 30%+ on operational costs",
-      duration: "Done in 7 days",
+      name: "Lead Machine Starter",
+      description: "Essential real estate automation to capture and convert more leads. Perfect for solo agents and small teams.",
+      price: "$897",
+      originalPrice: "$1,197",
+      savings: "Increase lead response by 65%",
+      duration: "Live in 10 days",
       features: [
-        "Email automation that saves 10 hours/week",
-        "Lead capture system (converts 40% better)",
-        "Basic reporting dashboard",
-        "1 training session included",
-        "30-day support"
+        "AI lead qualification chatbot",
+        "Automated property alerts system",
+        "Email nurturing sequences for buyers/sellers",
+        "Basic CRM integration",
+        "Lead tracking dashboard",
+        "30-day implementation support"
       ],
       icon: Zap,
       popular: false,
-      cta: "Start Saving Money"
+      cta: "Start Converting More Leads"
     },
     {
-      name: "Business Growth Suite",
-      description: "Complete automation overhaul. The sweet spot for most businesses wanting serious results.",
-      price: "$1,647",
-      originalPrice: "$1,830", 
-      savings: "Save 50%+ on workflow costs",
-      duration: "Done in 21 days",
+      name: "Agency Growth Pro",
+      description: "Complete real estate automation suite. The perfect solution for growing agencies wanting to scale efficiently.",
+      price: "$2,497",
+      originalPrice: "$3,497", 
+      savings: "Save 25+ hours weekly per agent",
+      duration: "Live in 21 days",
       features: [
-        "Everything in Quick Start +",
-        "Advanced workflow automation (saves 25+ hrs/week)",
-        "AI-powered customer service bot",
-        "Sales pipeline automation",
-        "Advanced analytics & reporting",
-        "3 months support & optimization",
+        "Everything in Lead Machine +",
+        "Transaction pipeline automation",
+        "Client communication portal",
+        "Showing coordination system",
+        "Market analytics dashboard",
+        "Commission tracking automation",
+        "90-day optimization support",
         "Weekly strategy calls"
       ],
       icon: Gauge,
       popular: true,
-      cta: "Transform My Business"
+      cta: "Scale My Agency"
     },
     {
-      name: "Enterprise Domination",
-      description: "White-glove service for businesses serious about scaling. We build everything custom.",
-      price: "$5,497",
-      originalPrice: "$6,108",
-      savings: "Save 70%+ on operational overhead",
-      duration: "Done in 45 days",
+      name: "Brokerage Enterprise",
+      description: "Custom automation for large brokerages. Complete white-glove service with dedicated support.",
+      price: "$7,997",
+      originalPrice: "$12,997",
+      savings: "ROI guarantee: 300%+ in year 1",
+      duration: "Live in 45 days",
       features: [
-        "Everything in Growth Suite +",
-        "Custom AI solutions built for your business",
-        "Advanced security & compliance automation", 
-        "Multi-department integration",
-        "Dedicated automation specialist",
-        "6 months premium support",
-        "Quarterly optimization reviews",
-        "Priority 24/7 support"
+        "Everything in Growth Pro +",
+        "Multi-agent team management",
+        "Custom MLS integrations",
+        "Franchise compliance automation", 
+        "Advanced performance analytics",
+        "White-label client portals",
+        "Dedicated account manager",
+        "12 months premium support",
+        "Quarterly growth reviews"
       ],
       icon: Shield,
       popular: false,
-      cta: "Scale to 8 Figures"
+      cta: "Dominate Your Market"
     }
   ];
 
@@ -69,13 +72,13 @@ const ProductsSection = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Choose Your <span className="gradient-text">Profit Boost</span>
+            Choose Your <span className="gradient-text">Real Estate Automation</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Professional automation packages designed to streamline your business operations and increase efficiency.
+            Professional automation packages designed specifically for real estate agencies to increase conversions and agent productivity.
           </p>
           <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 max-w-3xl mx-auto">
-            <p className="text-orange-500 font-semibold text-center">⚠️ Important: Additional costs may apply based on your technology stack and required third-party subscriptions (APIs, tools, etc.)</p>
+            <p className="text-orange-500 font-semibold text-center">⚠️ Important: Additional costs may apply for premium CRM integrations, MLS API access, or specialized real estate tools</p>
           </div>
         </div>
 
@@ -149,9 +152,9 @@ const ProductsSection = () => {
 
         <div className="text-center mt-16">
           <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-8 max-w-3xl mx-auto mb-8">
-            <h3 className="text-2xl font-bold mb-4">Still Not Sure Which One Is Right?</h3>
+            <h3 className="text-2xl font-bold mb-4">Not Sure Which Package Fits Your Agency?</h3>
             <p className="text-muted-foreground mb-6">
-              Book a free 15-minute strategy call. We'll analyze your business and recommend the perfect package.
+              Book a free 15-minute real estate automation consultation. We'll analyze your current processes and recommend the perfect solution.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
@@ -159,7 +162,7 @@ const ProductsSection = () => {
                 size="lg"
                 onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
               >
-                Get My Custom Recommendation (FREE)
+                Get My Real Estate Automation Plan (FREE)
               </Button>
               <Button 
                 variant="outline" 
@@ -173,7 +176,7 @@ const ProductsSection = () => {
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              🏆 Professional automation solutions • ⚡ Quick implementation • 🎯 Custom tailored to your needs
+              🏆 Trusted by 150+ real estate agencies • ⚡ Quick implementation • 🎯 Proven ROI in real estate
             </p>
           </div>
         </div>

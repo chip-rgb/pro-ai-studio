@@ -4,33 +4,33 @@ const ServicesSection = () => {
   const services = [
     {
       icon: Search,
-      title: "Business consultation service",
-      description: "We help you identify what is holding your profit back.",
-      features: ["Process Analysis", "ROI Assessment", "Strategic Planning"]
+      title: "Real Estate Process Analysis",
+      description: "We audit your agency's lead management, client communication, and transaction workflows to identify automation opportunities.",
+      features: ["Lead Flow Analysis", "Conversion Rate Assessment", "Agent Productivity Review"]
     },
     {
       icon: Bot,
-      title: "Business Process Automation", 
-      description: "Streamline repetitive tasks and workflows using custom automation tools.",
-      features: ["Custom Workflows", "Task Automation", "Integration Setup"]
+      title: "Lead Generation Automation", 
+      description: "Deploy AI chatbots and automated lead qualification systems to capture and nurture prospects 24/7.",
+      features: ["AI Chatbot Setup", "Lead Scoring", "Automated Follow-ups"]
     },
     {
       icon: Plug,
-      title: "Custom API Integrations",
-      description: "Connect your business apps seamlessly to improve data flow and accuracy.",
-      features: ["API Development", "Data Synchronization", "System Integration"]
+      title: "CRM & MLS Integrations",
+      description: "Connect your CRM, MLS, and marketing tools for seamless data flow and automated lead distribution.",
+      features: ["CRM Automation", "MLS Data Sync", "Marketing Integration"]
     },
     {
       icon: TrendingUp,
-      title: "Workflow Optimization",
-      description: "Identify bottlenecks and optimize operations for maximum efficiency.",
-      features: ["Performance Monitoring", "Bottleneck Analysis", "Efficiency Improvements"]
+      title: "Transaction Management",
+      description: "Automate your entire transaction pipeline from initial contact to closing with smart workflow optimization.",
+      features: ["Pipeline Automation", "Document Management", "Milestone Tracking"]
     },
     {
       icon: Brain,
-      title: "AI Solutions for Operations",
-      description: "Implement AI-driven tools to elevate decision-making and automate processes.",
-      features: ["Machine Learning", "Predictive Analytics", "Intelligent Automation"]
+      title: "AI-Powered Client Management",
+      description: "Implement intelligent systems for client communication, property recommendations, and market analysis.",
+      features: ["Smart Property Matching", "Market Analytics", "Automated Communications"]
     }
   ];
 
@@ -39,10 +39,10 @@ const ServicesSection = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Our <span className="gradient-text">Services</span>
+            Real Estate <span className="gradient-text">Automation Services</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive automation solutions tailored to transform your business operations and maximize efficiency.
+            Comprehensive automation solutions designed specifically for real estate agencies to increase lead conversion and streamline operations.
           </p>
         </div>
 

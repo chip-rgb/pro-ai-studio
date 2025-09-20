@@ -14,11 +14,11 @@ const FreeGuideSection = () => {
   const { toast } = useToast();
   
   const benefits = [
-    "Spot time and energy drains you didn't know existed",
-    "Eliminate wasteful workflows with automation", 
-    "Reclaim focus and profit",
-    "Clear, actionable steps designed for leaders",
-    "Simple automation for smarter growth"
+    "Identify lead leakage points costing you deals",
+    "Automate client follow-ups and nurturing sequences", 
+    "Streamline transaction management workflows",
+    "Real estate-specific automation strategies",
+    "Proven methods to increase conversion rates by 40%+"
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -81,14 +81,14 @@ const FreeGuideSection = () => {
       <div className="container mx-auto">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Discover the <span className="gradient-text">6 Leaks</span> Draining Your Business
+            The <span className="gradient-text">Real Estate Automation</span> Playbook
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            <span className="text-primary font-semibold">Stop the silent bleed.</span>
+            <span className="text-primary font-semibold">Transform your agency into a lead-converting machine.</span>
           </p>
           <div className="bg-primary/10 border border-primary/20 rounded-xl p-6 mb-12 max-w-3xl mx-auto">
             <p className="text-muted-foreground leading-relaxed">
-              Hidden inefficiencies cost you more than you realize. This free guide exposes six common "money leaks" holding your business back—and shows how to seal them with simple, scalable automation.
+              This comprehensive guide reveals how top-performing real estate agencies use automation to capture more leads, close more deals, and scale their business without burning out their agents.
             </p>
           </div>
 
@@ -116,7 +116,7 @@ const FreeGuideSection = () => {
                 </div>
                 
                 <div className="text-sm text-muted-foreground mb-4">
-                  Lean operations • Smart automation • Better profits
+                  More leads • Faster closings • Higher conversions
                 </div>
 
                 <div className="space-y-4">
@@ -179,7 +179,7 @@ const FreeGuideSection = () => {
 
           <div className="text-center">
             <p className="text-muted-foreground">
-              ✅ Trusted by business owners nationwide • ⭐ Professional automation solutions • 💰 Proven results
+              ✅ Trusted by 150+ real estate agencies • ⭐ Proven automation systems • 💰 Guaranteed ROI
             </p>
           </div>
         </div>

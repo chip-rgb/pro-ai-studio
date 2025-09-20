@@ -5,19 +5,19 @@ const HowItWorks = () => {
     {
       icon: Calendar,
       title: "Schedule a call",
-      description: "We discuss your business needs and identify automation opportunities.",
+      description: "We discuss your real estate processes and identify high-impact automation opportunities.",
       step: "01"
     },
     {
       icon: Search,
       title: "Audit your workflows", 
-      description: "We analyze manual tasks and pinpoint efficiency leaks costing you money.",
+      description: "We analyze your lead management, client communications, and transaction workflows for automation potential.",
       step: "02"
     },
     {
       icon: Settings,
       title: "Implementation & results",
-      description: "We build and integrate AI-powered automation to save you time and boost revenue.",
+      description: "We implement custom real estate automation for lead nurturing, CRM integration, and client management.",
       step: "03"
     }
   ];
@@ -30,7 +30,7 @@ const HowItWorks = () => {
             How <span className="gradient-text">AI Solutions</span> works
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Our proven process ensures maximum efficiency and results for your business automation needs.
+            Our proven process delivers maximum ROI for real estate agencies through intelligent automation.
           </p>
         </div>
 
