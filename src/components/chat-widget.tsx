@@ -97,7 +97,7 @@ const ChatWidget = () => {
       const response = await fetch(webhookUrl, {
         method: 'POST',
         headers: {
-          'Content-Type': 'text/plain',
+          'Content-Type': 'application/json',
         },
         body: JSON.stringify(requestBody)
       });
