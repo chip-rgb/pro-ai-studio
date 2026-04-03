@@ -25,9 +25,9 @@ const ProductsSection = () => {
     {
       name: "Agency Growth Pro",
       description: "Complete real estate automation suite. The perfect solution for growing agencies wanting to scale efficiently.",
-      price: "$2,497",
-      originalPrice: "$3,497", 
-      savings: "Save 25+ hours weekly per agent",
+      price: "$2,397",
+      originalPrice: "$3,397", 
+      savings: "Save up to 50% of agent time weekly",
       duration: "Live in 21 days",
       features: [
         "Everything in Lead Machine +",
