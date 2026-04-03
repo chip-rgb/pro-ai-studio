@@ -83,8 +83,8 @@ const HeroSection = () => {
             <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
               <TrendingUp className="w-6 h-6 text-accent" />
             </div>
-            <div className="text-3xl font-bold mb-2">150+</div>
-            <div className="text-muted-foreground text-sm">Real Estate Agencies</div>
+            <div className="text-3xl font-bold mb-2">95%</div>
+            <div className="text-muted-foreground text-sm">Client Satisfaction</div>
           </div>
         </div>
 

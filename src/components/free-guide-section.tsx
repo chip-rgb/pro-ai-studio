@@ -179,7 +179,7 @@ const FreeGuideSection = () => {
 
           <div className="text-center">
             <p className="text-muted-foreground">
-              ✅ Trusted by 150+ real estate agencies • ⭐ Proven automation systems • 💰 Guaranteed ROI
+              ✅ Trusted by real estate agencies worldwide • ⭐ Proven automation systems • 💰 Guaranteed ROI
             </p>
           </div>
         </div>

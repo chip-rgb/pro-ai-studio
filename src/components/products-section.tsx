@@ -176,7 +176,7 @@ const ProductsSection = () => {
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              🏆 Trusted by 150+ real estate agencies • ⚡ Quick implementation • 🎯 Proven ROI in real estate
+              🏆 Trusted by real estate agencies worldwide • ⚡ Quick implementation • 🎯 Proven ROI in real estate
             </p>
           </div>
         </div>
