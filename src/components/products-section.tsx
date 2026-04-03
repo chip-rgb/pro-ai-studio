@@ -6,9 +6,9 @@ const ProductsSection = () => {
     {
       name: "Lead Machine Starter",
       description: "Essential real estate automation to capture and convert more leads. Perfect for solo agents and small teams.",
-      price: "$897",
-      originalPrice: "$1,197",
-      savings: "Increase lead response by 65%",
+      price: "$797",
+      originalPrice: "$1,097",
+      savings: "Increase lead response by up to 65%",
       duration: "Live in 10 days",
       features: [
         "AI lead qualification chatbot",
@@ -25,9 +25,9 @@ const ProductsSection = () => {
     {
       name: "Agency Growth Pro",
       description: "Complete real estate automation suite. The perfect solution for growing agencies wanting to scale efficiently.",
-      price: "$2,497",
-      originalPrice: "$3,497", 
-      savings: "Save 25+ hours weekly per agent",
+      price: "$2,397",
+      originalPrice: "$3,397", 
+      savings: "Save up to 50% of agent time weekly",
       duration: "Live in 21 days",
       features: [
         "Everything in Lead Machine +",
@@ -46,9 +46,9 @@ const ProductsSection = () => {
     {
       name: "Brokerage Enterprise",
       description: "Custom automation for large brokerages. Complete white-glove service with dedicated support.",
-      price: "$7,997",
-      originalPrice: "$12,997",
-      savings: "ROI guarantee: 300%+ in year 1",
+      price: "$7,897",
+      originalPrice: "$12,897",
+      savings: "ROI guarantee: up to 300% in year 1",
       duration: "Live in 45 days",
       features: [
         "Everything in Growth Pro +",
@@ -176,7 +176,7 @@ const ProductsSection = () => {
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              🏆 Trusted by 150+ real estate agencies • ⚡ Quick implementation • 🎯 Proven ROI in real estate
+              🏆 Trusted by real estate agencies worldwide • ⚡ Quick implementation • 🎯 Proven ROI in real estate
             </p>
           </div>
         </div>

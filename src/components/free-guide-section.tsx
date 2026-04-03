@@ -81,14 +81,14 @@ const FreeGuideSection = () => {
       <div className="container mx-auto">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            The <span className="gradient-text">Real Estate Automation</span> Playbook
+            <span className="gradient-text">Stop the Hidden Leaks</span> in Your Business
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            <span className="text-primary font-semibold">Transform your agency into a lead-converting machine.</span>
+            <span className="text-primary font-semibold">Discover the automation gaps costing your agency time and money.</span>
           </p>
           <div className="bg-primary/10 border border-primary/20 rounded-xl p-6 mb-12 max-w-3xl mx-auto">
             <p className="text-muted-foreground leading-relaxed">
-              This comprehensive guide reveals how top-performing real estate agencies use automation to capture more leads, close more deals, and scale their business without burning out their agents.
+              This free guide reveals the most common hidden inefficiencies in real estate businesses and shows you exactly how to fix them with smart automation — so you can close more deals without burning out your team.
             </p>
           </div>
 
@@ -179,7 +179,7 @@ const FreeGuideSection = () => {
 
           <div className="text-center">
             <p className="text-muted-foreground">
-              ✅ Trusted by 150+ real estate agencies • ⭐ Proven automation systems • 💰 Guaranteed ROI
+              ✅ Trusted by real estate agencies worldwide • ⭐ Proven automation systems • 💰 Guaranteed ROI
             </p>
           </div>
         </div>

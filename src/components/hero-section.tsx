@@ -12,13 +12,13 @@ const HeroSection = () => {
       <div className="container mx-auto text-center relative z-10">
         <div className="animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Stop Losing <span className="gradient-text">$50K+</span> Annually
+            Stop Losing <span className="gradient-text">Up To 40%</span> Of Revenue
             <br />
             To Manual Real Estate Tasks
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            Real estate agencies waste <span className="text-primary font-semibold">30+ hours per week</span> on lead follow-ups, data entry, and client communications that AI can handle automatically.
+            Real estate agencies waste <span className="text-primary font-semibold">up to 60% of their time</span> on lead follow-ups, data entry, and client communications that AI can handle automatically.
             <br />
             <span className="text-white font-semibold">Transform your agency with intelligent real estate automation.</span>
           </p>
@@ -59,7 +59,7 @@ const HeroSection = () => {
             <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mx-auto mb-4">
               <TrendingUp className="w-6 h-6 text-primary" />
             </div>
-            <div className="text-3xl font-bold mb-2">65%</div>
+            <div className="text-3xl font-bold mb-2">Up to 65%</div>
             <div className="text-muted-foreground text-sm">Faster Lead Response</div>
           </div>
           
@@ -67,24 +67,24 @@ const HeroSection = () => {
             <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
               <DollarSign className="w-6 h-6 text-accent" />
             </div>
-            <div className="text-3xl font-bold mb-2">$50K+</div>
-            <div className="text-muted-foreground text-sm">Annual Savings</div>
+            <div className="text-3xl font-bold mb-2">Up to 40%</div>
+            <div className="text-muted-foreground text-sm">Cost Savings</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
             <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mx-auto mb-4">
               <Clock className="w-6 h-6 text-primary" />
             </div>
-            <div className="text-3xl font-bold mb-2">25 hrs</div>
-            <div className="text-muted-foreground text-sm">Weekly Hours Reclaimed</div>
+            <div className="text-3xl font-bold mb-2">Up to 50%</div>
+            <div className="text-muted-foreground text-sm">Time Reclaimed Weekly</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
             <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
               <TrendingUp className="w-6 h-6 text-accent" />
             </div>
-            <div className="text-3xl font-bold mb-2">150+</div>
-            <div className="text-muted-foreground text-sm">Real Estate Agencies</div>
+            <div className="text-3xl font-bold mb-2">95%</div>
+            <div className="text-muted-foreground text-sm">Client Satisfaction</div>
           </div>
         </div>
 
