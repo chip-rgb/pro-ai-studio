@@ -5,19 +5,19 @@ const HowItWorks = () => {
     {
       icon: Calendar,
       title: "Schedule a call",
-      description: "We discuss your real estate processes and identify high-impact automation opportunities.",
+      description: "We discuss how you're currently handling client inquiries and where you're losing customers.",
       step: "01"
     },
     {
       icon: Search,
-      title: "Audit your workflows", 
-      description: "We analyze your lead management, client communications, and transaction workflows for automation potential.",
+      title: "Audit your support flow", 
+      description: "We map your client journey, identify response gaps, and analyze your business data for chatbot integration.",
       step: "02"
     },
     {
       icon: Settings,
-      title: "Implementation & results",
-      description: "We implement custom real estate automation for lead nurturing, CRM integration, and client management.",
+      title: "Deploy your AI chatbot",
+      description: "We build and connect a custom AI chatbot to your database so it can answer client questions accurately, 24/7.",
       step: "03"
     }
   ];
@@ -30,7 +30,7 @@ const HowItWorks = () => {
             How <span className="gradient-text">AI Solutions</span> works
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Our proven process delivers maximum ROI for real estate agencies through intelligent automation.
+            Our proven process helps small businesses stop losing clients by deploying intelligent chatbots connected to your data.
           </p>
         </div>
 

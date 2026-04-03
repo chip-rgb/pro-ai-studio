@@ -60,7 +60,7 @@ const PricingContact = () => {
             <div className="bg-gradient-primary text-white rounded-2xl p-8 text-center animate-glow">
               <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
               <p className="mb-6 opacity-90">
-                Join 250+ businesses that have already transformed their operations with our solutions.
+                Join businesses that have already transformed their customer service with AI chatbots.
               </p>
               <Button 
                 variant="secondary" 

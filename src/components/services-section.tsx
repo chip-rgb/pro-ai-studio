@@ -4,33 +4,33 @@ const ServicesSection = () => {
   const services = [
     {
       icon: Search,
-      title: "Real Estate Process Analysis",
-      description: "We audit your agency's lead management, client communication, and transaction workflows to identify automation opportunities.",
-      features: ["Lead Flow Analysis", "Conversion Rate Assessment", "Agent Productivity Review"]
+      title: "Customer Service Audit",
+      description: "We analyze your current client communication flow to find where you're losing customers and how to fix it.",
+      features: ["Response Time Analysis", "Client Drop-off Mapping", "Support Gap Identification"]
     },
     {
       icon: Bot,
-      title: "Lead Generation Automation", 
-      description: "Deploy AI chatbots and automated lead qualification systems to capture and nurture prospects 24/7.",
-      features: ["AI Chatbot Setup", "Lead Scoring", "Automated Follow-ups"]
+      title: "AI Chatbot Development", 
+      description: "We build custom AI chatbots trained on your business data to handle client inquiries instantly and accurately.",
+      features: ["Custom AI Training", "Natural Conversations", "24/7 Availability"]
     },
     {
       icon: Plug,
-      title: "CRM & MLS Integrations",
-      description: "Connect your CRM, MLS, and marketing tools for seamless data flow and automated lead distribution.",
-      features: ["CRM Automation", "MLS Data Sync", "Marketing Integration"]
+      title: "Database & System Integration",
+      description: "Connect your chatbot directly to your business database, CRM, and tools so it always has the right answers.",
+      features: ["Database Connection", "CRM Sync", "API Integration"]
     },
     {
       icon: TrendingUp,
-      title: "Transaction Management",
-      description: "Automate your entire transaction pipeline from initial contact to closing with smart workflow optimization.",
-      features: ["Pipeline Automation", "Document Management", "Milestone Tracking"]
+      title: "Client Retention Automation",
+      description: "Automate follow-ups, reminders, and personalized outreach to keep clients engaged and coming back.",
+      features: ["Automated Follow-ups", "Smart Reminders", "Re-engagement Campaigns"]
     },
     {
       icon: Brain,
-      title: "AI-Powered Client Management",
-      description: "Implement intelligent systems for client communication, property recommendations, and market analysis.",
-      features: ["Smart Property Matching", "Market Analytics", "Automated Communications"]
+      title: "Intelligent Agent Handoff",
+      description: "When the chatbot can't help, it seamlessly transfers the conversation to a human agent with full context.",
+      features: ["Smart Escalation", "Context Preservation", "Agent Dashboard"]
     }
   ];
 
@@ -39,10 +39,10 @@ const ServicesSection = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Real Estate <span className="gradient-text">Automation Services</span>
+            AI Chatbot <span className="gradient-text">Services</span>
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Comprehensive automation solutions designed specifically for real estate agencies to increase lead conversion and streamline operations.
+            End-to-end chatbot solutions that connect to your business data and provide real customer service — not generic replies.
           </p>
         </div>
 
@@ -69,7 +69,6 @@ const ServicesSection = () => {
             </div>
           ))}
           
-          {/* Full-width cards for last two services */}
           <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-8">
             {services.slice(3).map((service, index) => (
               <div key={index + 3} className="bg-card border border-border/50 rounded-2xl p-8 hover-lift glass-effect group">

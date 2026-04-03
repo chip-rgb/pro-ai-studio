@@ -4,66 +4,66 @@ import { Zap, Shield, Gauge, ArrowRight } from "lucide-react";
 const ProductsSection = () => {
   const products = [
     {
-      name: "Lead Machine Starter",
-      description: "Essential real estate automation to capture and convert more leads. Perfect for solo agents and small teams.",
+      name: "Chatbot Starter",
+      description: "A simple AI chatbot for your website that answers common client questions using your business data.",
       price: "$797",
       originalPrice: "$1,097",
-      savings: "Increase lead response by up to 65%",
+      savings: "Respond to clients instantly, 24/7",
       duration: "Live in 10 days",
       features: [
-        "AI lead qualification chatbot",
-        "Automated property alerts system",
-        "Email nurturing sequences for buyers/sellers",
+        "Custom AI chatbot for your website",
+        "Connected to your business database",
+        "Handles FAQs & common inquiries",
         "Basic CRM integration",
-        "Lead tracking dashboard",
-        "30-day implementation support"
+        "Performance dashboard",
+        "30-day support"
       ],
       icon: Zap,
       popular: false,
-      cta: "Start Converting More Leads"
+      cta: "Start Retaining More Clients"
     },
     {
-      name: "Agency Growth Pro",
-      description: "Complete real estate automation suite. The perfect solution for growing agencies wanting to scale efficiently.",
+      name: "Smart Agent Pro",
+      description: "A full customer service AI agent that manages conversations, escalates to humans, and learns from every interaction.",
       price: "$2,397",
       originalPrice: "$3,397", 
-      savings: "Save up to 50% of agent time weekly",
+      savings: "Reduce support workload by up to 50%",
       duration: "Live in 21 days",
       features: [
-        "Everything in Lead Machine +",
-        "Transaction pipeline automation",
-        "Client communication portal",
-        "Showing coordination system",
-        "Market analytics dashboard",
-        "Commission tracking automation",
+        "Everything in Chatbot Starter +",
+        "Multi-channel support (web, email, SMS)",
+        "Intelligent human agent handoff",
+        "Client conversation history",
+        "Automated follow-up sequences",
+        "Advanced analytics & insights",
         "90-day optimization support",
         "Weekly strategy calls"
       ],
       icon: Gauge,
       popular: true,
-      cta: "Scale My Agency"
+      cta: "Upgrade My Customer Service"
     },
     {
-      name: "Brokerage Enterprise",
-      description: "Custom automation for large brokerages. Complete white-glove service with dedicated support.",
+      name: "Enterprise Suite",
+      description: "Complete AI-powered customer service infrastructure for growing businesses with complex needs.",
       price: "$7,897",
       originalPrice: "$12,897",
-      savings: "ROI guarantee: up to 300% in year 1",
+      savings: "Full customer service transformation",
       duration: "Live in 45 days",
       features: [
-        "Everything in Growth Pro +",
-        "Multi-agent team management",
-        "Custom MLS integrations",
-        "Franchise compliance automation", 
-        "Advanced performance analytics",
-        "White-label client portals",
+        "Everything in Smart Agent Pro +",
+        "Multi-department routing",
+        "Custom API & database integrations",
+        "White-label chatbot interface",
+        "Advanced reporting & compliance",
+        "Team training & onboarding",
         "Dedicated account manager",
         "12 months premium support",
-        "Quarterly growth reviews"
+        "Quarterly performance reviews"
       ],
       icon: Shield,
       popular: false,
-      cta: "Dominate Your Market"
+      cta: "Transform My Business"
     }
   ];
 
@@ -72,13 +72,13 @@ const ProductsSection = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            Choose Your <span className="gradient-text">Real Estate Automation</span>
+            Choose Your <span className="gradient-text">AI Chatbot</span> Package
           </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            Professional automation packages designed specifically for real estate agencies to increase conversions and agent productivity.
+            Custom AI chatbots built for your business, connected to your data, and ready to serve your clients around the clock.
           </p>
           <div className="bg-orange-500/10 border border-orange-500/20 rounded-xl p-4 max-w-3xl mx-auto">
-            <p className="text-orange-500 font-semibold text-center">⚠️ Important: Additional costs may apply for premium CRM integrations, MLS API access, or specialized real estate tools</p>
+            <p className="text-orange-500 font-semibold text-center">⚠️ Important: Additional costs may apply for premium integrations, custom APIs, or specialized database connections</p>
           </div>
         </div>
 
@@ -152,9 +152,9 @@ const ProductsSection = () => {
 
         <div className="text-center mt-16">
           <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-8 max-w-3xl mx-auto mb-8">
-            <h3 className="text-2xl font-bold mb-4">Not Sure Which Package Fits Your Agency?</h3>
+            <h3 className="text-2xl font-bold mb-4">Not Sure Which Package Fits Your Business?</h3>
             <p className="text-muted-foreground mb-6">
-              Book a free 15-minute real estate automation consultation. We'll analyze your current processes and recommend the perfect solution.
+              Book a free 15-minute consultation. We'll analyze your customer service flow and recommend the right chatbot solution.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
@@ -162,7 +162,7 @@ const ProductsSection = () => {
                 size="lg"
                 onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
               >
-                Get My Real Estate Automation Plan (FREE)
+                Get My Custom Recommendation (FREE)
               </Button>
               <Button 
                 variant="outline" 
@@ -176,7 +176,7 @@ const ProductsSection = () => {
           
           <div className="text-center">
             <p className="text-sm text-muted-foreground">
-              🏆 Trusted by real estate agencies worldwide • ⚡ Quick implementation • 🎯 Proven ROI in real estate
+              🏆 Trusted by small businesses worldwide • ⚡ Quick implementation • 🎯 Connected to your real business data
             </p>
           </div>
         </div>

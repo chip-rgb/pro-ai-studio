@@ -14,11 +14,11 @@ const FreeGuideSection = () => {
   const { toast } = useToast();
   
   const benefits = [
-    "Identify lead leakage points costing you deals",
-    "Automate client follow-ups and nurturing sequences", 
-    "Streamline transaction management workflows",
-    "Real estate-specific automation strategies",
-    "Proven methods to increase conversion rates by 40%+"
+    "Identify where you're losing clients to slow responses",
+    "Learn how AI chatbots connected to your data retain customers", 
+    "Automate follow-ups and client communications",
+    "Reduce support costs while improving service quality",
+    "Proven methods to increase client retention by up to 40%"
   ];
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -84,11 +84,11 @@ const FreeGuideSection = () => {
             <span className="gradient-text">Stop the Hidden Leaks</span> in Your Business
           </h2>
           <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-            <span className="text-primary font-semibold">Discover the automation gaps costing your agency time and money.</span>
+            <span className="text-primary font-semibold">Discover the automation gaps costing your business time and money.</span>
           </p>
           <div className="bg-primary/10 border border-primary/20 rounded-xl p-6 mb-12 max-w-3xl mx-auto">
             <p className="text-muted-foreground leading-relaxed">
-              This free guide reveals the most common hidden inefficiencies in real estate businesses and shows you exactly how to fix them with smart automation — so you can close more deals without burning out your team.
+              This free guide reveals the most common hidden inefficiencies in small businesses and shows you exactly how to fix them with smart automation — so you can retain more clients without burning out your team.
             </p>
           </div>
 
@@ -116,7 +116,7 @@ const FreeGuideSection = () => {
                 </div>
                 
                 <div className="text-sm text-muted-foreground mb-4">
-                  More leads • Faster closings • Higher conversions
+                  More clients • Better service • Less burnout
                 </div>
 
                 <div className="space-y-4">
@@ -179,7 +179,7 @@ const FreeGuideSection = () => {
 
           <div className="text-center">
             <p className="text-muted-foreground">
-              ✅ Trusted by real estate agencies worldwide • ⭐ Proven automation systems • 💰 Guaranteed ROI
+              ✅ Trusted by small businesses worldwide • ⭐ Proven automation systems • 💰 Guaranteed ROI
             </p>
           </div>
         </div>
