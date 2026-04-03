@@ -14,7 +14,7 @@ const Footer = () => {
               </span>
             </div>
             <p className="text-muted-foreground mb-4 leading-relaxed">
-              Automating workflows to boost business efficiency.
+              AI chatbots that know your business — connected to your data, serving your clients 24/7.
             </p>
             <div className="text-sm text-muted-foreground">
               <div className="flex items-center">

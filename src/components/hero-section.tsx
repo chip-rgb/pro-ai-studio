@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, TrendingUp, Clock, DollarSign } from "lucide-react";
+import { ArrowRight, TrendingUp, Clock, DollarSign, MessageSquare } from "lucide-react";
 
 const HeroSection = () => {
   return (
@@ -12,21 +12,21 @@ const HeroSection = () => {
       <div className="container mx-auto text-center relative z-10">
         <div className="animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Stop Losing <span className="gradient-text">Up To 40%</span> Of Revenue
+            Stop Losing <span className="gradient-text">Clients</span> To
             <br />
-            To Manual Real Estate Tasks
+            Slow Customer Service
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            Real estate agencies waste <span className="text-primary font-semibold">up to 60% of their time</span> on lead follow-ups, data entry, and client communications that AI can handle automatically.
+            Small businesses lose <span className="text-primary font-semibold">up to 60% of potential customers</span> due to slow response times and missed inquiries.
             <br />
-            <span className="text-white font-semibold">Transform your agency with intelligent real estate automation.</span>
+            <span className="text-foreground font-semibold">We build AI chatbots that know your business inside out — connected directly to your data.</span>
           </p>
           
           <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-6 mb-8 max-w-2xl mx-auto">
-            <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Real Estate Automation Audit ($200 Value)</p>
+            <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Customer Service Automation Audit ($200 Value)</p>
             <p className="text-muted-foreground text-sm">
-              We'll analyze your current processes and show you how to automate lead nurturing, client follow-ups, and transaction management
+              We'll analyze how you're losing clients and show you how an AI chatbot connected to your database can recover them
             </p>
           </div>
 
@@ -37,7 +37,7 @@ const HeroSection = () => {
               className="animate-glow"
               onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
             >
-              Get My FREE Real Estate Audit Now
+              Get My FREE Audit Now
               <ArrowRight className="ml-2" />
             </Button>
             <Button 
@@ -57,10 +57,10 @@ const HeroSection = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-16 animate-slide-up">
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
             <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mx-auto mb-4">
-              <TrendingUp className="w-6 h-6 text-primary" />
+              <MessageSquare className="w-6 h-6 text-primary" />
             </div>
-            <div className="text-3xl font-bold mb-2">Up to 65%</div>
-            <div className="text-muted-foreground text-sm">Faster Lead Response</div>
+            <div className="text-3xl font-bold mb-2">24/7</div>
+            <div className="text-muted-foreground text-sm">Instant Client Responses</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
@@ -68,7 +68,7 @@ const HeroSection = () => {
               <DollarSign className="w-6 h-6 text-accent" />
             </div>
             <div className="text-3xl font-bold mb-2">Up to 40%</div>
-            <div className="text-muted-foreground text-sm">Cost Savings</div>
+            <div className="text-muted-foreground text-sm">More Clients Retained</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
@@ -76,7 +76,7 @@ const HeroSection = () => {
               <Clock className="w-6 h-6 text-primary" />
             </div>
             <div className="text-3xl font-bold mb-2">Up to 50%</div>
-            <div className="text-muted-foreground text-sm">Time Reclaimed Weekly</div>
+            <div className="text-muted-foreground text-sm">Less Time on Support</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
