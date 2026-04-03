@@ -67,8 +67,8 @@ const HeroSection = () => {
             <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
               <DollarSign className="w-6 h-6 text-accent" />
             </div>
-            <div className="text-3xl font-bold mb-2">$50K+</div>
-            <div className="text-muted-foreground text-sm">Annual Savings</div>
+            <div className="text-3xl font-bold mb-2">Up to 40%</div>
+            <div className="text-muted-foreground text-sm">Cost Savings</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
