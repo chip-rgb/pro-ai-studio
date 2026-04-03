@@ -12,13 +12,13 @@ const HeroSection = () => {
       <div className="container mx-auto text-center relative z-10">
         <div className="animate-fade-in">
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Stop Losing <span className="gradient-text">$50K+</span> Annually
+            Stop Losing <span className="gradient-text">Up To 40%</span> Of Revenue
             <br />
             To Manual Real Estate Tasks
           </h1>
           
           <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            Real estate agencies waste <span className="text-primary font-semibold">30+ hours per week</span> on lead follow-ups, data entry, and client communications that AI can handle automatically.
+            Real estate agencies waste <span className="text-primary font-semibold">up to 60% of their time</span> on lead follow-ups, data entry, and client communications that AI can handle automatically.
             <br />
             <span className="text-white font-semibold">Transform your agency with intelligent real estate automation.</span>
           </p>
