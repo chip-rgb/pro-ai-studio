@@ -75,8 +75,8 @@ const HeroSection = () => {
             <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mx-auto mb-4">
               <Clock className="w-6 h-6 text-primary" />
             </div>
-            <div className="text-3xl font-bold mb-2">25 hrs</div>
-            <div className="text-muted-foreground text-sm">Weekly Hours Reclaimed</div>
+            <div className="text-3xl font-bold mb-2">Up to 50%</div>
+            <div className="text-muted-foreground text-sm">Time Reclaimed Weekly</div>
           </div>
           
           <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
