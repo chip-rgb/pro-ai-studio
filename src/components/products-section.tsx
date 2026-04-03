@@ -6,9 +6,9 @@ const ProductsSection = () => {
     {
       name: "Lead Machine Starter",
       description: "Essential real estate automation to capture and convert more leads. Perfect for solo agents and small teams.",
-      price: "$897",
-      originalPrice: "$1,197",
-      savings: "Increase lead response by 65%",
+      price: "$797",
+      originalPrice: "$1,097",
+      savings: "Increase lead response by up to 65%",
       duration: "Live in 10 days",
       features: [
         "AI lead qualification chatbot",
