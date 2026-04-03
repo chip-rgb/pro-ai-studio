@@ -46,9 +46,9 @@ const ProductsSection = () => {
     {
       name: "Brokerage Enterprise",
       description: "Custom automation for large brokerages. Complete white-glove service with dedicated support.",
-      price: "$7,997",
-      originalPrice: "$12,997",
-      savings: "ROI guarantee: 300%+ in year 1",
+      price: "$7,897",
+      originalPrice: "$12,897",
+      savings: "ROI guarantee: up to 300% in year 1",
       duration: "Live in 45 days",
       features: [
         "Everything in Growth Pro +",
