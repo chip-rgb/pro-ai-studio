@@ -4,6 +4,7 @@ import HowItWorks from "@/components/how-it-works";
 import ServicesSection from "@/components/services-section";
 import FreeGuideSection from "@/components/free-guide-section";
 import PricingContact from "@/components/pricing-contact";
+import FaqSection from "@/components/faq-section";
 import Footer from "@/components/footer";
 import ChatWidget from "@/components/chat-widget";
 
@@ -16,6 +17,7 @@ const Index = () => {
       <ServicesSection />
       <FreeGuideSection />
       <PricingContact />
+      <FaqSection />
       <Footer />
       <ChatWidget />
     </main>
