@@ -1,43 +1,40 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, TrendingUp, Clock, DollarSign, MessageSquare } from "lucide-react";
+import { ArrowRight, Workflow, Zap, BarChart3, Bot } from "lucide-react";
 
 const HeroSection = () => {
   return (
     <section className="relative min-h-screen flex items-center justify-center pt-20 px-6 overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 bg-gradient-glow"></div>
-      <div className="absolute top-20 left-10 w-20 h-20 bg-primary/10 rounded-full blur-xl animate-pulse"></div>
-      <div className="absolute bottom-20 right-10 w-32 h-32 bg-accent/10 rounded-full blur-xl animate-pulse"></div>
+      <div className="absolute top-20 left-10 w-72 h-72 bg-primary/5 rounded-full blur-3xl"></div>
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
       
       <div className="container mx-auto text-center relative z-10">
-        <div className="animate-fade-in">
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-            Stop Losing <span className="gradient-text">Clients</span> To
-            <br />
-            Slow Customer Service
-          </h1>
-          
-          <p className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-4xl mx-auto leading-relaxed">
-            Small businesses lose <span className="text-primary font-semibold">up to 60% of potential customers</span> due to slow response times and missed inquiries.
-            <br />
-            <span className="text-foreground font-semibold">We build AI chatbots that know your business inside out — connected directly to your data.</span>
-          </p>
-          
-          <div className="bg-card/80 backdrop-blur-sm border border-primary/20 rounded-2xl p-6 mb-8 max-w-2xl mx-auto">
-            <p className="text-lg font-semibold text-primary mb-2">Get Your FREE Customer Service Automation Audit ($200 Value)</p>
-            <p className="text-muted-foreground text-sm">
-              We'll analyze how you're losing clients and show you how an AI chatbot connected to your database can recover them
-            </p>
+        <div className="animate-fade-in max-w-4xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-primary/10 border border-primary/20 rounded-full px-5 py-2 mb-8 text-sm text-primary font-medium">
+            <Zap className="w-4 h-4" />
+            Smart Systems for Smarter Businesses
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
+          <h1 className="text-5xl md:text-7xl font-bold mb-8 leading-tight">
+            Optimize Your <span className="gradient-text">Workflows</span>
+            <br />
+            With Intelligent Systems
+          </h1>
+          
+          <p className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl mx-auto">
+            We build customized smart systems that automate your operations, 
+            streamline client communication, and help you scale — without growing your team.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-20">
             <Button 
               variant="hero" 
               size="xl" 
               className="animate-glow"
               onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
             >
-              Get My FREE Audit Now
+              Get a Free Workflow Audit
               <ArrowRight className="ml-2" />
             </Button>
             <Button 
@@ -53,45 +50,20 @@ const HeroSection = () => {
           </div>
         </div>
 
-        {/* Stats Section */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mt-16 animate-slide-up">
-          <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
-            <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mx-auto mb-4">
-              <MessageSquare className="w-6 h-6 text-primary" />
+        {/* Stats — icon-forward, minimal text */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 animate-slide-up max-w-4xl mx-auto">
+          {[
+            { icon: Bot, stat: "24/7", label: "Automation" },
+            { icon: BarChart3, stat: "~40%", label: "Cost Savings" },
+            { icon: Workflow, stat: "~50%", label: "Faster Workflows" },
+            { icon: Zap, stat: "95%", label: "Satisfaction" },
+          ].map(({ icon: Icon, stat, label }) => (
+            <div key={label} className="bg-card/40 backdrop-blur-sm border border-border/20 rounded-2xl p-6 hover-lift">
+              <Icon className="w-6 h-6 text-primary mx-auto mb-3" />
+              <div className="text-2xl font-bold">{stat}</div>
+              <div className="text-muted-foreground text-xs mt-1">{label}</div>
             </div>
-            <div className="text-3xl font-bold mb-2">24/7</div>
-            <div className="text-muted-foreground text-sm">Instant Client Responses</div>
-          </div>
-          
-          <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
-            <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
-              <DollarSign className="w-6 h-6 text-accent" />
-            </div>
-            <div className="text-3xl font-bold mb-2">Up to 40%</div>
-            <div className="text-muted-foreground text-sm">More Clients Retained</div>
-          </div>
-          
-          <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
-            <div className="flex items-center justify-center w-12 h-12 bg-primary/10 rounded-lg mx-auto mb-4">
-              <Clock className="w-6 h-6 text-primary" />
-            </div>
-            <div className="text-3xl font-bold mb-2">Up to 50%</div>
-            <div className="text-muted-foreground text-sm">Less Time on Support</div>
-          </div>
-          
-          <div className="bg-card/50 backdrop-blur-sm border border-border/20 rounded-xl p-6 hover-lift">
-            <div className="flex items-center justify-center w-12 h-12 bg-accent/10 rounded-lg mx-auto mb-4">
-              <TrendingUp className="w-6 h-6 text-accent" />
-            </div>
-            <div className="text-3xl font-bold mb-2">95%</div>
-            <div className="text-muted-foreground text-sm">Client Satisfaction</div>
-          </div>
-        </div>
-
-        <div className="mt-12">
-          <p className="text-lg text-muted-foreground">
-            We believe in harvesting Tech for a better Quality of life.
-          </p>
+          ))}
         </div>
       </div>
     </section>
