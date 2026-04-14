@@ -4,94 +4,86 @@ const ServicesSection = () => {
   const services = [
     {
       icon: Search,
-      title: "Customer Service Audit",
-      description: "We analyze your current client communication flow to find where you're losing customers and how to fix it.",
-      features: ["Response Time Analysis", "Client Drop-off Mapping", "Support Gap Identification"]
+      title: "Workflow Audit",
+      description: "We find the bottlenecks costing you time and clients.",
+      features: ["Process Mapping", "Gap Analysis", "Priority Roadmap"]
     },
     {
       icon: Bot,
-      title: "AI Chatbot Development", 
-      description: "We build custom AI chatbots trained on your business data to handle client inquiries instantly and accurately.",
-      features: ["Custom AI Training", "Natural Conversations", "24/7 Availability"]
+      title: "AI Assistants",
+      description: "Custom chatbots trained on your data for instant, accurate responses.",
+      features: ["Custom Training", "24/7 Availability", "Natural Conversations"]
     },
     {
       icon: Plug,
-      title: "Database & System Integration",
-      description: "Connect your chatbot directly to your business database, CRM, and tools so it always has the right answers.",
-      features: ["Database Connection", "CRM Sync", "API Integration"]
+      title: "System Integration",
+      description: "Connect your tools, databases, and CRM into one seamless flow.",
+      features: ["Database Sync", "CRM Connection", "API Bridges"]
     },
     {
       icon: TrendingUp,
-      title: "Client Retention Automation",
-      description: "Automate follow-ups, reminders, and personalized outreach to keep clients engaged and coming back.",
-      features: ["Automated Follow-ups", "Smart Reminders", "Re-engagement Campaigns"]
+      title: "Smart Automation",
+      description: "Automate follow-ups, reminders, and outreach on autopilot.",
+      features: ["Auto Follow-ups", "Smart Triggers", "Re-engagement"]
     },
     {
       icon: Brain,
-      title: "Intelligent Agent Handoff",
-      description: "When the chatbot can't help, it seamlessly transfers the conversation to a human agent with full context.",
-      features: ["Smart Escalation", "Context Preservation", "Agent Dashboard"]
+      title: "Intelligent Handoff",
+      description: "AI escalates to your team with full context — nothing gets lost.",
+      features: ["Context Passing", "Smart Routing", "Agent Dashboard"]
     }
   ];
 
   return (
-    <section id="services" className="py-24 px-6 bg-gradient-card">
-      <div className="container mx-auto">
+    <section id="services" className="py-28 px-6 bg-gradient-card">
+      <div className="container mx-auto max-w-6xl">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            AI Chatbot <span className="gradient-text">Services</span>
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            What We <span className="gradient-text">Build</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            End-to-end chatbot solutions that connect to your business data and provide real customer service — not generic replies.
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+            End-to-end smart systems tailored to your business.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {services.slice(0, 3).map((service, index) => (
-            <div key={index} className="bg-card border border-border/50 rounded-2xl p-8 hover-lift glass-effect group">
-              <div className="w-16 h-16 bg-gradient-primary rounded-xl flex items-center justify-center mb-6 group-hover:animate-glow">
-                <service.icon className="w-8 h-8 text-white" />
+            <div key={index} className="bg-card border border-border/50 rounded-2xl p-7 hover-lift glass-effect group">
+              <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-5 group-hover:animate-glow">
+                <service.icon className="w-6 h-6 text-white" />
               </div>
-              
-              <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                {service.description}
-              </p>
-              
+              <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+              <p className="text-muted-foreground text-sm mb-5">{service.description}</p>
               <ul className="space-y-2">
-                {service.features.map((feature, idx) => (
-                  <li key={idx} className="flex items-center text-sm">
-                    <div className="w-2 h-2 bg-primary rounded-full mr-3"></div>
-                    {feature}
+                {service.features.map((f, i) => (
+                  <li key={i} className="flex items-center text-xs text-muted-foreground">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></div>
+                    {f}
                   </li>
                 ))}
               </ul>
             </div>
           ))}
-          
-          <div className="md:col-span-2 lg:col-span-3 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {services.slice(3).map((service, index) => (
-              <div key={index + 3} className="bg-card border border-border/50 rounded-2xl p-8 hover-lift glass-effect group">
-                <div className="w-16 h-16 bg-gradient-primary rounded-xl flex items-center justify-center mb-6 group-hover:animate-glow">
-                  <service.icon className="w-8 h-8 text-white" />
-                </div>
-                
-                <h3 className="text-2xl font-bold mb-4">{service.title}</h3>
-                <p className="text-muted-foreground mb-6 leading-relaxed">
-                  {service.description}
-                </p>
-                
-                <ul className="space-y-2">
-                  {service.features.map((feature, idx) => (
-                    <li key={idx} className="flex items-center text-sm">
-                      <div className="w-2 h-2 bg-primary rounded-full mr-3"></div>
-                      {feature}
-                    </li>
-                  ))}
-                </ul>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 max-w-4xl mx-auto">
+          {services.slice(3).map((service, index) => (
+            <div key={index + 3} className="bg-card border border-border/50 rounded-2xl p-7 hover-lift glass-effect group">
+              <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-5 group-hover:animate-glow">
+                <service.icon className="w-6 h-6 text-white" />
               </div>
-            ))}
-          </div>
+              <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+              <p className="text-muted-foreground text-sm mb-5">{service.description}</p>
+              <ul className="space-y-2">
+                {service.features.map((f, i) => (
+                  <li key={i} className="flex items-center text-xs text-muted-foreground">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></div>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </div>
     </section>

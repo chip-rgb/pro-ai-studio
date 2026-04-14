@@ -4,71 +4,53 @@ import ContactForm from "./contact-form";
 
 const PricingContact = () => {
   return (
-    <section id="pricing" className="py-24 px-6">
-      <div className="container mx-auto">
+    <section id="pricing" className="py-28 px-6">
+      <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">
-            <span className="gradient-text">Pricing</span> & Contact
+          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+            Let's <span className="gradient-text">Talk</span>
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Get a free audit or a custom quote. Book a no-obligation call to discuss your business automation needs.
+          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
+            Book a free call or send us a message — no strings attached.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-          {/* Contact Form */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
           <ContactForm />
 
-          {/* Contact Options */}
-          <div className="space-y-8">
-            <div className="bg-card border border-border/50 rounded-2xl p-8 hover-lift glass-effect">
-              <div className="flex items-center mb-4">
-                <Calendar className="w-8 h-8 text-primary mr-3" />
-                <h3 className="text-2xl font-bold">Book a Free Consultation</h3>
+          <div className="space-y-6">
+            <div className="bg-card border border-border/50 rounded-2xl p-7 hover-lift glass-effect">
+              <div className="flex items-center mb-3">
+                <Calendar className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-xl font-bold">Free Consultation</h3>
               </div>
-              <p className="text-muted-foreground mb-6">
-                Schedule a 30-minute call to discuss your business needs and get personalized automation recommendations.
+              <p className="text-sm text-muted-foreground mb-5">
+                30 minutes to explore how smart systems can optimize your workflows.
               </p>
               <Button 
-                variant="cta" 
-                size="lg" 
-                className="w-full mb-4"
+                variant="cta" size="lg" className="w-full"
                 onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
               >
-                Schedule Free Call
+                Schedule Call
               </Button>
-              <div className="text-sm text-muted-foreground text-center">
-                Usually available within 24 hours
+            </div>
+
+            <div className="bg-card border border-border/50 rounded-2xl p-7 hover-lift glass-effect">
+              <h3 className="text-lg font-bold mb-4">Other Ways to Reach Us</h3>
+              <div className="flex items-center text-sm">
+                <Mail className="w-4 h-4 text-primary mr-3" />
+                <span className="text-muted-foreground">aisolutions963@gmail.com</span>
               </div>
             </div>
 
-            <div className="bg-card border border-border/50 rounded-2xl p-8 hover-lift glass-effect">
-              <h3 className="text-xl font-bold mb-6">Other Ways to Reach Us</h3>
-              
-              <div className="space-y-4">
-                <div className="flex items-center">
-                  <Mail className="w-5 h-5 text-primary mr-3" />
-                  <div>
-                    <div className="font-medium">Email</div>
-                    <div className="text-muted-foreground">aisolutions963@gmail.com</div>
-                  </div>
-                </div>
-                
-              </div>
-            </div>
-
-            <div className="bg-gradient-primary text-white rounded-2xl p-8 text-center animate-glow">
-              <h3 className="text-2xl font-bold mb-4">Ready to Get Started?</h3>
-              <p className="mb-6 opacity-90">
-                Join businesses that have already transformed their customer service with AI chatbots.
-              </p>
+            <div className="bg-gradient-primary text-white rounded-2xl p-7 text-center">
+              <h3 className="text-xl font-bold mb-2">Ready to Optimize?</h3>
+              <p className="text-sm opacity-90 mb-5">Join businesses already running smarter with custom AI systems.</p>
               <Button 
-                variant="secondary" 
-                size="lg" 
-                className="bg-white text-primary hover:bg-white/90"
+                variant="secondary" size="lg" className="bg-white text-primary hover:bg-white/90"
                 onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
               >
-                Start Your Automation Journey
+                Start Now
               </Button>
             </div>
           </div>
