@@ -37,6 +37,13 @@ const MobileMenu = () => {
             Shop
           </a>
           <a 
+            href="/about" 
+            className="text-foreground hover:text-primary transition-colors py-2 text-lg"
+            onClick={() => setOpen(false)}
+          >
+            About
+          </a>
+          <a 
             href={window.location.pathname === '/shop' ? '/#pricing' : '#pricing'} 
             className="text-foreground hover:text-primary transition-colors py-2 text-lg"
             onClick={() => setOpen(false)}

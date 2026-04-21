@@ -40,6 +40,9 @@ const Navigation = ({ onBook }: NavigationProps = {}) => {
             <a href="/shop" className="text-muted-foreground hover:text-primary transition-colors">
               Shop
             </a>
+            <a href="/about" className="text-muted-foreground hover:text-primary transition-colors">
+              About
+            </a>
             <a 
               href={window.location.pathname === '/shop' ? '/#pricing' : '#pricing'} 
               className="text-muted-foreground hover:text-primary transition-colors"
