@@ -1,87 +1,31 @@
-import { Search, Bot, Plug, TrendingUp, Brain } from "lucide-react";
+import { Bot, Workflow, Database, Headphones } from "lucide-react";
+
+const SERVICES = [
+  { icon: Bot, title: "AI Assistants", desc: "24/7 chatbots that qualify leads and answer customer questions in your brand voice." },
+  { icon: Workflow, title: "Workflow Automation", desc: "Connect your tools and eliminate manual handoffs across sales, ops, and support." },
+  { icon: Database, title: "Data & CRM Sync", desc: "Real-time sync between your CRM, spreadsheets, and apps — no more copy/paste." },
+  { icon: Headphones, title: "Smart Support", desc: "AI-first support that resolves common requests and routes the rest to your team." },
+];
 
 const ServicesSection = () => {
-  const services = [
-    {
-      icon: Search,
-      title: "Workflow Audit",
-      description: "We find the bottlenecks costing you time and clients.",
-      features: ["Process Mapping", "Gap Analysis", "Priority Roadmap"]
-    },
-    {
-      icon: Bot,
-      title: "AI Assistants",
-      description: "Custom chatbots trained on your data for instant, accurate responses.",
-      features: ["Custom Training", "24/7 Availability", "Natural Conversations"]
-    },
-    {
-      icon: Plug,
-      title: "System Integration",
-      description: "Connect your tools, databases, and CRM into one seamless flow.",
-      features: ["Database Sync", "CRM Connection", "API Bridges"]
-    },
-    {
-      icon: TrendingUp,
-      title: "Smart Automation",
-      description: "Automate follow-ups, reminders, and outreach on autopilot.",
-      features: ["Auto Follow-ups", "Smart Triggers", "Re-engagement"]
-    },
-    {
-      icon: Brain,
-      title: "Intelligent Handoff",
-      description: "AI escalates to your team with full context — nothing gets lost.",
-      features: ["Context Passing", "Smart Routing", "Agent Dashboard"]
-    }
-  ];
-
   return (
-    <section id="services" className="py-28 px-6 bg-gradient-card">
+    <section id="services" className="py-24 px-6 bg-muted/30">
       <div className="container mx-auto max-w-6xl">
-        <div className="text-center mb-16">
+        <div className="text-center mb-14">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            What We <span className="gradient-text">Build</span>
+            What we <span className="gradient-text">build</span>
           </h2>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            End-to-end smart systems tailored to your business.
-          </p>
+          <p className="text-lg text-muted-foreground">Custom systems tailored to how your business actually works.</p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {services.slice(0, 3).map((service, index) => (
-            <div key={index} className="bg-card border border-border/50 rounded-2xl p-7 hover-lift glass-effect group">
-              <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-5 group-hover:animate-glow">
-                <service.icon className="w-6 h-6 text-white" />
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {SERVICES.map((s) => (
+            <div key={s.title} className="bg-card border border-border rounded-2xl p-6 hover-lift">
+              <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
+                <s.icon className="w-5 h-5 text-primary" />
               </div>
-              <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm mb-5">{service.description}</p>
-              <ul className="space-y-2">
-                {service.features.map((f, i) => (
-                  <li key={i} className="flex items-center text-xs text-muted-foreground">
-                    <div className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></div>
-                    {f}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 max-w-4xl mx-auto">
-          {services.slice(3).map((service, index) => (
-            <div key={index + 3} className="bg-card border border-border/50 rounded-2xl p-7 hover-lift glass-effect group">
-              <div className="w-12 h-12 bg-gradient-primary rounded-xl flex items-center justify-center mb-5 group-hover:animate-glow">
-                <service.icon className="w-6 h-6 text-white" />
-              </div>
-              <h3 className="text-xl font-bold mb-2">{service.title}</h3>
-              <p className="text-muted-foreground text-sm mb-5">{service.description}</p>
-              <ul className="space-y-2">
-                {service.features.map((f, i) => (
-                  <li key={i} className="flex items-center text-xs text-muted-foreground">
-                    <div className="w-1.5 h-1.5 bg-primary rounded-full mr-2"></div>
-                    {f}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-lg font-bold mb-2">{s.title}</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">{s.desc}</p>
             </div>
           ))}
         </div>

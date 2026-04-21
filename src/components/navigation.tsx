@@ -1,8 +1,18 @@
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/theme-toggle";
 import MobileMenu from "@/components/mobile-menu";
+import { trackEvent } from "@/lib/analytics";
 
-const Navigation = () => {
+interface NavigationProps {
+  onBook?: () => void;
+}
+
+const Navigation = ({ onBook }: NavigationProps = {}) => {
+  const handleBook = () => {
+    trackEvent("booking_click", { source: "nav" });
+    if (onBook) onBook();
+    else window.open("https://cal.com/aisolutions-6wtyi7", "_blank", "noopener,noreferrer");
+  };
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass-effect bg-card/80 border-b border-border/20">
       <div className="container mx-auto px-6 py-4">
@@ -44,7 +54,7 @@ const Navigation = () => {
               variant="hero" 
               size="lg" 
               className="hidden md:inline-flex"
-              onClick={() => window.open('https://cal.com/aisolutions-6wtyi7', '_blank', 'noopener,noreferrer')}
+              onClick={handleBook}
             >
               Book a Call
             </Button>
