@@ -178,11 +178,32 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
         </div>
 
         <div>
+          <Select
+            value={data.product}
+            onValueChange={(value) => {
+              setData((prev) => ({ ...prev, product: value }));
+              if (errors.product) setErrors((prev) => ({ ...prev, product: undefined }));
+            }}
+          >
+            <SelectTrigger aria-invalid={!!errors.product}>
+              <SelectValue placeholder="What are you interested in?" />
+            </SelectTrigger>
+            <SelectContent>
+              {PRODUCT_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {errors.product && <p className="text-xs text-destructive mt-1">{errors.product}</p>}
+        </div>
+
+        <div>
           <Textarea
-            placeholder="What do you want to automate?"
+            placeholder="Notes (optional) — anything you'd like us to know"
             value={data.goal}
             onChange={handleChange("goal")}
-            onBlur={() => validateField("goal", data.goal)}
             aria-invalid={!!errors.goal}
             maxLength={400}
             className="min-h-[90px]"
