@@ -54,8 +54,8 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
                 src={heroImg}
                 alt="AI automation consultant"
                 width={1024}
-                height={1024}
-                className="w-full h-full object-cover aspect-square"
+                height={1536}
+                className="w-full h-auto object-contain"
               />
             </div>
           </div>
