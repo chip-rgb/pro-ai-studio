@@ -3,21 +3,36 @@ import { z } from "zod";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { CheckCircle2, ArrowRight } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { LEAD_WEBHOOK_URL } from "@/lib/booking";
 import { trackEvent } from "@/lib/analytics";
 import BookingModal from "@/components/booking-modal";
 
+const PRODUCT_OPTIONS = [
+  { value: "consultation", label: "Book a Consultation" },
+  { value: "chatbot", label: "AI chat bot integration — $299" },
+  { value: "leads", label: "Leads generation automation — $399" },
+  { value: "data-sync", label: "Data syncing solutions — $299" },
+  { value: "email-followup", label: "Email follow-up automation — $249" },
+  { value: "growth-suite", label: "Business Growth Suite — $1,497" },
+  { value: "enterprise", label: "Enterprise Domination — $4,997" },
+  { value: "custom", label: "Custom Solution" },
+] as const;
+
 const leadSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name").max(80),
   email: z.string().trim().email("Enter a valid email").max(160),
   company: z.string().trim().min(1, "Add your company").max(120),
-  goal: z
-    .string()
-    .trim()
-    .min(5, "Tell us what you want to automate")
-    .max(400),
+  product: z.string().trim().min(1, "Please pick an option"),
+  goal: z.string().trim().max(400).optional().or(z.literal("")),
 });
 
 type LeadData = z.infer<typeof leadSchema>;
@@ -29,7 +44,7 @@ interface LeadFormProps {
 }
 
 const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
-  const [data, setData] = useState<LeadData>({ name: "", email: "", company: "", goal: "" });
+  const [data, setData] = useState<LeadData>({ name: "", email: "", company: "", product: "", goal: "" });
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -163,11 +178,32 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
         </div>
 
         <div>
+          <Select
+            value={data.product}
+            onValueChange={(value) => {
+              setData((prev) => ({ ...prev, product: value }));
+              if (errors.product) setErrors((prev) => ({ ...prev, product: undefined }));
+            }}
+          >
+            <SelectTrigger aria-invalid={!!errors.product}>
+              <SelectValue placeholder="What are you interested in?" />
+            </SelectTrigger>
+            <SelectContent>
+              {PRODUCT_OPTIONS.map((opt) => (
+                <SelectItem key={opt.value} value={opt.value}>
+                  {opt.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          {errors.product && <p className="text-xs text-destructive mt-1">{errors.product}</p>}
+        </div>
+
+        <div>
           <Textarea
-            placeholder="What do you want to automate?"
+            placeholder="Notes (optional) — anything you'd like us to know"
             value={data.goal}
             onChange={handleChange("goal")}
-            onBlur={() => validateField("goal", data.goal)}
             aria-invalid={!!errors.goal}
             maxLength={400}
             className="min-h-[90px]"
