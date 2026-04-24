@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, ShieldCheck, Zap } from "lucide-react";
-import heroImg from "@/assets/ai-consultant.jpg";
+import heroImg from "@/assets/about-hero.png";
 
 const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
   return (
@@ -53,9 +53,9 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
               <img
                 src={heroImg}
                 alt="AI automation consultant"
-                width={1024}
-                height={1536}
-                className="w-full h-auto object-contain"
+                width={900}
+                height={848}
+                className="w-full h-auto object-cover"
               />
             </div>
           </div>

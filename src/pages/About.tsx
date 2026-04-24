@@ -5,7 +5,7 @@ import ChatWidget from "@/components/chat-widget";
 import BookingModal from "@/components/booking-modal";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Brain, BarChart3, Settings, Rocket, Target, Heart, Sparkles } from "lucide-react";
-import aboutHero from "@/assets/about-hero.png";
+import aboutHero from "@/assets/automation-padel.png";
 import { trackEvent } from "@/lib/analytics";
 
 const PILLARS = [
@@ -100,9 +100,9 @@ const About = () => {
               <div className="relative rounded-3xl overflow-hidden border border-border shadow-premium">
                 <img
                   src={aboutHero}
-                  alt="AI Solutions consultant"
-                  width={900}
-                  height={848}
+                  alt="AI automation visualized on a padel court"
+                  width={1536}
+                  height={864}
                   className="w-full h-auto object-cover"
                 />
               </div>
