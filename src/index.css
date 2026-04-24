@@ -44,6 +44,14 @@ All colors MUST be HSL for proper theming.
     --gradient-hero: linear-gradient(135deg, hsl(225 25% 6%), hsl(225 25% 8%));
     --gradient-card: linear-gradient(145deg, hsl(225 25% 8%), hsl(225 25% 10%));
     --gradient-glow: radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.15), transparent 70%);
+
+    /* Ambient background layers (dark) */
+    --bg-orb-1: radial-gradient(60% 60% at 15% 10%, hsl(217 91% 60% / 0.18), transparent 70%);
+    --bg-orb-2: radial-gradient(55% 55% at 85% 20%, hsl(261 83% 58% / 0.18), transparent 70%);
+    --bg-orb-3: radial-gradient(70% 70% at 50% 100%, hsl(217 91% 60% / 0.10), transparent 70%);
+    --bg-grid:
+      linear-gradient(hsl(210 40% 98% / 0.04) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, hsl(210 40% 98% / 0.04) 1px, transparent 1px) 0 0 / 48px 48px;
     
     /* Professional shadows */
     --shadow-premium: 0 20px 40px -12px hsl(var(--primary) / 0.25);
@@ -106,7 +114,15 @@ All colors MUST be HSL for proper theming.
     --gradient-hero: linear-gradient(135deg, hsl(210 40% 98%), hsl(220 40% 95%));
     --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 40% 98%));
     --gradient-glow: radial-gradient(circle at 50% 50%, hsl(var(--primary) / 0.1), transparent 70%);
-    
+
+    /* Ambient background layers (light) */
+    --bg-orb-1: radial-gradient(60% 60% at 15% 10%, hsl(217 91% 60% / 0.12), transparent 70%);
+    --bg-orb-2: radial-gradient(55% 55% at 85% 20%, hsl(261 83% 58% / 0.10), transparent 70%);
+    --bg-orb-3: radial-gradient(70% 70% at 50% 100%, hsl(217 91% 60% / 0.08), transparent 70%);
+    --bg-grid:
+      linear-gradient(hsl(225 25% 6% / 0.05) 1px, transparent 1px) 0 0 / 48px 48px,
+      linear-gradient(90deg, hsl(225 25% 6% / 0.05) 1px, transparent 1px) 0 0 / 48px 48px;
+
     --shadow-premium: 0 20px 40px -12px hsl(225 25% 6% / 0.15);
     --shadow-elegant: 0 10px 30px -10px hsl(225 25% 6% / 0.1);
     --shadow-glow: 0 0 60px hsl(var(--primary) / 0.2);
@@ -120,8 +136,30 @@ All colors MUST be HSL for proper theming.
 
   body {
     @apply bg-background text-foreground;
-    background-image: var(--gradient-hero);
+    background-image:
+      var(--bg-orb-1),
+      var(--bg-orb-2),
+      var(--bg-orb-3),
+      var(--bg-grid),
+      var(--gradient-hero);
     background-attachment: fixed;
+    background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(1px 1px at 12% 28%, hsl(var(--primary) / 0.5) 50%, transparent 51%),
+      radial-gradient(1px 1px at 78% 18%, hsl(var(--primary-glow) / 0.45) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 32% 72%, hsl(var(--primary) / 0.35) 50%, transparent 51%),
+      radial-gradient(1px 1px at 88% 64%, hsl(var(--primary-glow) / 0.4) 50%, transparent 51%),
+      radial-gradient(1px 1px at 55% 42%, hsl(var(--primary) / 0.35) 50%, transparent 51%);
+    background-repeat: no-repeat;
   }
 
   /* Professional typography */
