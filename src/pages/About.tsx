@@ -101,8 +101,8 @@ const About = () => {
                 <img
                   src={aboutHero}
                   alt="AI Solutions consultant"
-                  width={1536}
-                  height={1024}
+                  width={900}
+                  height={848}
                   className="w-full h-auto object-cover"
                 />
               </div>
