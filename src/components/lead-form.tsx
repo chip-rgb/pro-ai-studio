@@ -77,11 +77,16 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
 
     setSubmitting(true);
     try {
+      const productLabel =
+        PRODUCT_OPTIONS.find((o) => o.value === result.data.product)?.label ?? result.data.product;
+
       await fetch(LEAD_WEBHOOK_URL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...result.data,
+          product: productLabel,
+          productValue: result.data.product,
           source,
           type: "qualified_lead",
           timestamp: new Date().toISOString(),
