@@ -54,7 +54,7 @@ const ProductsSection = () => {
   ];
 
   return (
-    <section id="products" className="py-28 px-6">
+    <section id="products" className="py-16 px-6">
       <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">

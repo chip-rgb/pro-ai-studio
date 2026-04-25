@@ -20,7 +20,7 @@ const STEPS = [
 
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-24 px-6">
+    <section id="how-it-works" className="py-14 px-6">
       <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-14">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">

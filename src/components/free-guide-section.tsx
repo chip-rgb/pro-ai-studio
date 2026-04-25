@@ -42,7 +42,7 @@ const FreeGuideSection = () => {
   };
 
   return (
-    <section id="free-guide" className="py-28 px-6 bg-gradient-card">
+    <section id="free-guide" className="py-16 px-6 bg-gradient-card">
       <div className="container mx-auto max-w-4xl">
         <div className="text-center mb-12">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
