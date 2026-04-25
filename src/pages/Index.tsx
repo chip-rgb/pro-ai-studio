@@ -5,7 +5,7 @@ import HowItWorks from "@/components/how-it-works";
 import ServicesSection from "@/components/services-section";
 import ProofSection from "@/components/proof-section";
 import ConversionSection from "@/components/conversion-section";
-import FaqSection from "@/components/faq-section";
+
 import Footer from "@/components/footer";
 import ChatWidget from "@/components/chat-widget";
 import BookingModal from "@/components/booking-modal";
@@ -23,7 +23,7 @@ const Index = () => {
       <ServicesSection />
       <ProofSection />
       <ConversionSection />
-      <FaqSection />
+      
       <Footer />
       <ChatWidget />
       <BookingModal open={bookingOpen} onOpenChange={setBookingOpen} />

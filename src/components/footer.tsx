@@ -21,6 +21,7 @@ const Footer = () => {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="/" className="hover:text-primary transition-colors">Home</a></li>
                 <li><a href="/shop" className="hover:text-primary transition-colors">Shop</a></li>
+                <li><a href="/faqs" className="hover:text-primary transition-colors">FAQs</a></li>
                 <li><a href="/#pricing" className="hover:text-primary transition-colors">Contact</a></li>
               </ul>
             </div>
