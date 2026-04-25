@@ -43,6 +43,13 @@ const MobileMenu = () => {
           >
             About
           </a>
+          <a 
+            href="/faqs" 
+            className="text-foreground hover:text-primary transition-colors py-2 text-lg"
+            onClick={() => setOpen(false)}
+          >
+            FAQs
+          </a>
           <div className="pt-4 border-t border-border">
             <Button 
               variant="hero" 
