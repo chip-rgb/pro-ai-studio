@@ -23,8 +23,8 @@ const Index = () => {
       <HowItWorks />
       <ServicesSection />
       <ProofSection />
-      <FreeGuideSection />
       <ConversionSection />
+      <FreeGuideSection />
       
       <Footer />
       <ChatWidget />
