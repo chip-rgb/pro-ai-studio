@@ -4,7 +4,7 @@ import heroImg from "@/assets/hero-consultant.png";
 
 const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
   return (
-    <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+    <section className="relative pt-28 pb-14 px-6 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" />
       <div className="container mx-auto relative">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
