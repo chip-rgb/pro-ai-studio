@@ -25,14 +25,14 @@ const Navigation = ({ onBook }: NavigationProps = {}) => {
           </a>
           
           <div className="hidden md:flex items-center space-x-8">
-            <a 
-              href={window.location.pathname === '/shop' ? '/#how-it-works' : '#how-it-works'} 
+            <a
+              href={window.location.pathname === '/' ? '#how-it-works' : '/#how-it-works'}
               className="text-muted-foreground hover:text-primary transition-colors"
             >
               How it works
             </a>
-            <a 
-              href={window.location.pathname === '/shop' ? '/#services' : '#services'} 
+            <a
+              href={window.location.pathname === '/' ? '#services' : '/#services'}
               className="text-muted-foreground hover:text-primary transition-colors"
             >
               Services
@@ -43,8 +43,8 @@ const Navigation = ({ onBook }: NavigationProps = {}) => {
             <a href="/about" className="text-muted-foreground hover:text-primary transition-colors">
               About
             </a>
-            <a 
-              href={window.location.pathname === '/shop' ? '/#pricing' : '#pricing'} 
+            <a
+              href={window.location.pathname === '/' ? '#pricing' : '/#pricing'}
               className="text-muted-foreground hover:text-primary transition-colors"
             >
               Pricing & Contact
