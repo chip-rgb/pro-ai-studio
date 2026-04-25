@@ -15,15 +15,15 @@ const MobileMenu = () => {
       </SheetTrigger>
       <SheetContent side="right" className="w-[300px] sm:w-[400px]">
         <nav className="flex flex-col space-y-4 mt-8">
-          <a 
-            href={window.location.pathname === '/shop' ? '/#how-it-works' : '#how-it-works'} 
+          <a
+            href={window.location.pathname === '/' ? '#how-it-works' : '/#how-it-works'}
             className="text-foreground hover:text-primary transition-colors py-2 text-lg"
             onClick={() => setOpen(false)}
           >
             How it works
           </a>
-          <a 
-            href={window.location.pathname === '/shop' ? '/#services' : '#services'} 
+          <a
+            href={window.location.pathname === '/' ? '#services' : '/#services'}
             className="text-foreground hover:text-primary transition-colors py-2 text-lg"
             onClick={() => setOpen(false)}
           >
@@ -43,8 +43,8 @@ const MobileMenu = () => {
           >
             About
           </a>
-          <a 
-            href={window.location.pathname === '/shop' ? '/#pricing' : '#pricing'} 
+          <a
+            href={window.location.pathname === '/' ? '#pricing' : '/#pricing'}
             className="text-foreground hover:text-primary transition-colors py-2 text-lg"
             onClick={() => setOpen(false)}
           >

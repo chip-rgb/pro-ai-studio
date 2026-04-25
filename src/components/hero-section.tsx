@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, ShieldCheck, Zap } from "lucide-react";
-import heroImg from "@/assets/about-hero.png";
+import heroImg from "@/assets/hero-consultant.png";
 
 const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
   return (
@@ -52,11 +52,16 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
             <div className="relative rounded-3xl overflow-hidden border border-border shadow-premium">
               <img
                 src={heroImg}
-                alt="AI automation consultant"
-                width={900}
-                height={848}
+                alt="AI automation consultant explaining solutions to a client"
+                width={1248}
+                height={832}
                 className="w-full h-auto object-cover"
               />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-5 md:p-6">
+                <p className="text-sm md:text-base font-medium text-foreground/90">
+                  Welcome — let's map out your highest-impact automations.
+                </p>
+              </div>
             </div>
           </div>
         </div>
