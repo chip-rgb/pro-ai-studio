@@ -52,10 +52,10 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
             <div className="relative rounded-3xl overflow-hidden border border-border shadow-premium">
               <img
                 src={heroImg}
-                alt="AI automation consultant explaining solutions to a client"
-                width={1248}
-                height={832}
-                className="w-full h-auto object-cover"
+                alt="AI automation consultant meeting with a client to plan automations"
+                width={1536}
+                height={1024}
+                className="w-full h-[420px] md:h-[520px] object-cover object-center"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-5 md:p-6">
                 <p className="text-sm md:text-base font-medium text-foreground/90">
