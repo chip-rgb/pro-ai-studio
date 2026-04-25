@@ -4,7 +4,7 @@ import ContactForm from "./contact-form";
 
 const PricingContact = () => {
   return (
-    <section id="pricing" className="py-28 px-6">
+    <section id="pricing" className="py-16 px-6">
       <div className="container mx-auto max-w-5xl">
         <div className="text-center mb-16">
           <h2 className="text-4xl md:text-5xl font-bold mb-4">

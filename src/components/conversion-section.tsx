@@ -10,7 +10,7 @@ const POINTS = [
 
 const ConversionSection = () => {
   return (
-    <section id="book" className="py-24 px-6 bg-muted/30">
+    <section id="book" className="py-14 px-6 bg-muted/30">
       <div className="container mx-auto max-w-5xl">
         <div className="grid lg:grid-cols-2 gap-10 items-center">
           <div>

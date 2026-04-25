@@ -4,7 +4,7 @@ import heroImg from "@/assets/hero-consultant.png";
 
 const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
   return (
-    <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+    <section className="relative pt-28 pb-14 px-6 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" />
       <div className="container mx-auto relative">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
@@ -57,11 +57,6 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => {
                 height={1024}
                 className="w-full h-[420px] md:h-[520px] object-cover object-center"
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background/90 via-background/40 to-transparent p-5 md:p-6">
-                <p className="text-sm md:text-base font-medium text-foreground/90">
-                  Welcome — let's map out your highest-impact automations.
-                </p>
-              </div>
             </div>
           </div>
         </div>
