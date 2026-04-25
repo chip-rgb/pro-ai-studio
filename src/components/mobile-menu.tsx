@@ -43,13 +43,6 @@ const MobileMenu = () => {
           >
             About
           </a>
-          <a
-            href={window.location.pathname === '/' ? '#pricing' : '/#pricing'}
-            className="text-foreground hover:text-primary transition-colors py-2 text-lg"
-            onClick={() => setOpen(false)}
-          >
-            Pricing & Contact
-          </a>
           <div className="pt-4 border-t border-border">
             <Button 
               variant="hero" 
