@@ -5,6 +5,7 @@ import HowItWorks from "@/components/how-it-works";
 import ServicesSection from "@/components/services-section";
 import ProofSection from "@/components/proof-section";
 import ConversionSection from "@/components/conversion-section";
+import FreeGuideSection from "@/components/free-guide-section";
 
 import Footer from "@/components/footer";
 import ChatWidget from "@/components/chat-widget";
@@ -22,6 +23,7 @@ const Index = () => {
       <HowItWorks />
       <ServicesSection />
       <ProofSection />
+      <FreeGuideSection />
       <ConversionSection />
       
       <Footer />
