@@ -3,13 +3,81 @@ import { Button } from "@/components/ui/button";
 import { X, Cookie } from "lucide-react";
 
 const CONSENT_KEY = "cookie_consent";
+// TODO: Replace with your real Meta Pixel ID (must match index.html)
+const META_PIXEL_ID = "0000000000000000";
 
 type Consent = "accepted" | "declined";
 
-const applyConsent = (consent: Consent) => {
-  // Hook for downstream scripts (GA, Meta Pixel) to read.
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    fbq?: (...args: unknown[]) => void;
+    __metaPixelLoaded?: boolean;
+    __cookieConsent?: Consent;
+  }
+}
+
+const loadMetaPixel = () => {
+  if (typeof window === "undefined" || window.__metaPixelLoaded) return;
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://connect.facebook.net/en_US/fbevents.js";
+  document.head.appendChild(s);
+  window.__metaPixelLoaded = true;
+  if (typeof window.fbq === "function") {
+    window.fbq("init", META_PIXEL_ID);
+    window.fbq("track", "PageView");
+  }
+};
+
+const clearTrackingCookies = () => {
+  if (typeof document === "undefined") return;
+  const kill = (name: string) => {
+    const host = window.location.hostname;
+    const parts = host.split(".");
+    const domains = [host, "." + host, "." + parts.slice(-2).join(".")];
+    domains.forEach((d) => {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=${d}`;
+    });
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/`;
+  };
+  document.cookie.split(";").forEach((c) => {
+    const name = c.split("=")[0].trim();
+    if (/^_ga|^_gid|^_gat|^_fbp|^_fbc/.test(name)) kill(name);
+  });
+};
+
+const grantConsent = () => {
   if (typeof window === "undefined") return;
-  (window as unknown as { __cookieConsent?: Consent }).__cookieConsent = consent;
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
+      ad_storage: "granted",
+      analytics_storage: "granted",
+      ad_user_data: "granted",
+      ad_personalization: "granted",
+    });
+  }
+  loadMetaPixel();
+};
+
+const denyConsent = () => {
+  if (typeof window === "undefined") return;
+  if (typeof window.gtag === "function") {
+    window.gtag("consent", "update", {
+      ad_storage: "denied",
+      analytics_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+  }
+  clearTrackingCookies();
+};
+
+const applyConsent = (consent: Consent) => {
+  if (typeof window === "undefined") return;
+  window.__cookieConsent = consent;
+  if (consent === "accepted") grantConsent();
+  else denyConsent();
   window.dispatchEvent(new CustomEvent("cookie-consent-change", { detail: consent }));
 };
 
@@ -19,11 +87,22 @@ const CookieBanner = () => {
   useEffect(() => {
     const existing = localStorage.getItem(CONSENT_KEY) as Consent | null;
     if (existing === "accepted" || existing === "declined") {
-      applyConsent(existing);
+      // index.html already granted + loaded Pixel for "accepted"; just sync state
+      window.__cookieConsent = existing;
+      if (existing === "declined") denyConsent();
       return;
     }
     const timer = setTimeout(() => setShowBanner(true), 800);
     return () => clearTimeout(timer);
+  }, []);
+
+  useEffect(() => {
+    const reopen = () => {
+      localStorage.removeItem(CONSENT_KEY);
+      setShowBanner(true);
+    };
+    window.addEventListener("open-cookie-settings", reopen);
+    return () => window.removeEventListener("open-cookie-settings", reopen);
   }, []);
 
   const handleChoice = (choice: Consent) => {
