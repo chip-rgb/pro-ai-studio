@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/theme-toggle";
 import MobileMenu from "@/components/mobile-menu";
 import { trackEvent } from "@/lib/analytics";
+import logo from "@/assets/logo.png";
 
 interface NavigationProps {
   onBook?: () => void;
@@ -18,7 +19,7 @@ const Navigation = ({ onBook }: NavigationProps = {}) => {
       <div className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <a href="/" className="flex items-center space-x-2 cursor-pointer">
-            <img src="/lovable-uploads/40b5ab68-3b77-4e5a-828e-ef072c40bb59.png" alt="AI Solutions Logo" className="w-8 h-8" />
+            <img src={logo} alt="AI Solutions Logo" className="w-8 h-8" />
             <span className="text-2xl font-bold">
               AI<span className="gradient-text">Solutions</span>
             </span>

@@ -20,6 +20,14 @@ declare global {
 export const trackEvent = (event: EventName, params: EventParams = {}) => {
   try {
     if (typeof window === "undefined") return;
+    // Respect cookie consent — no tracking until user accepts
+    if (localStorage.getItem("cookie_consent") !== "accepted") {
+      if (import.meta.env.DEV) {
+        // eslint-disable-next-line no-console
+        console.log("[analytics] skipped (no consent)", event, params);
+      }
+      return;
+    }
 
     // Google Analytics 4
     if (typeof window.gtag === "function") {

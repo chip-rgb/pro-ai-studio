@@ -1,13 +1,18 @@
 import { Mail } from "lucide-react";
+import logo from "@/assets/logo.png";
 
 const Footer = () => {
+  const openCookieSettings = () => {
+    window.dispatchEvent(new CustomEvent("open-cookie-settings"));
+  };
+
   return (
     <footer className="bg-card border-t border-border/20 py-10 px-6">
       <div className="container mx-auto max-w-5xl">
         <div className="flex flex-col md:flex-row justify-between items-start gap-8 mb-8">
           <div>
             <div className="flex items-center space-x-2 mb-3">
-              <div className="w-7 h-7 bg-gradient-primary rounded-lg"></div>
+              <img src={logo} alt="AI Solutions Logo" className="w-7 h-7" />
               <span className="text-xl font-bold">AI<span className="gradient-text">Solutions</span></span>
             </div>
             <p className="text-sm text-muted-foreground max-w-xs">
@@ -30,6 +35,15 @@ const Footer = () => {
               <ul className="space-y-2 text-sm text-muted-foreground">
                 <li><a href="/terms" className="hover:text-primary transition-colors">Terms</a></li>
                 <li><a href="/privacy" className="hover:text-primary transition-colors">Privacy</a></li>
+                <li>
+                  <button
+                    type="button"
+                    onClick={openCookieSettings}
+                    className="hover:text-primary transition-colors text-left"
+                  >
+                    Cookie settings
+                  </button>
+                </li>
               </ul>
             </div>
           </div>

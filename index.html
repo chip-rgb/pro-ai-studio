@@ -7,24 +7,55 @@
     <meta name="description" content="We build custom AI automation systems for SMBs — leads, support, and operations on autopilot. Book a free 30-min strategy call." />
     <meta name="author" content="AI Solutions" />
 
-    <!-- TODO: Replace G-XXXXXXXXXX with your GA4 Measurement ID -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Consent Mode v2 defaults — denied until user accepts cookies -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        analytics_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted'
+      });
       gtag('js', new Date());
+      // TODO: Replace G-XXXXXXXXXX with your GA4 Measurement ID
       gtag('config', 'G-XXXXXXXXXX');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
 
-    <!-- TODO: Replace 0000000000000000 with your Meta Pixel ID -->
+    <!-- Meta Pixel stub — actual library only loads after consent -->
     <script>
       !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
       n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-      document,'script','https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '0000000000000000');
-      fbq('track', 'PageView');
+      n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];}(window,document,'script');
+    </script>
+
+    <!-- If user already accepted in a previous visit, grant + load Pixel immediately -->
+    <script>
+      (function(){
+        try {
+          if (localStorage.getItem('cookie_consent') === 'accepted') {
+            gtag('consent', 'update', {
+              ad_storage: 'granted',
+              analytics_storage: 'granted',
+              ad_user_data: 'granted',
+              ad_personalization: 'granted'
+            });
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = 'https://connect.facebook.net/en_US/fbevents.js';
+            document.head.appendChild(s);
+            // TODO: Replace 0000000000000000 with your Meta Pixel ID
+            fbq('init', '0000000000000000');
+            fbq('track', 'PageView');
+          }
+        } catch (e) {}
+      })();
     </script>
 
     <!-- Google Fonts -->
@@ -35,11 +66,11 @@
     <meta property="og:title" content="Smart Systems for Business Optimization | AI Solutions" />
     <meta property="og:description" content="Custom smart systems that automate your operations and help you scale — without growing your team." />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta property="og:image" content="/favicon.png" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@lovable_dev" />
-    <meta name="twitter:image" content="https://lovable.dev/opengraph-image-p98pqg.png" />
+    <meta name="twitter:image" content="/favicon.png" />
   </head>
 
   <body>
