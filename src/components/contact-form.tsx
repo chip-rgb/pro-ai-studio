@@ -27,6 +27,20 @@ const ContactForm = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    // Length validation (mirrors maxLength on inputs)
+    const limits = { firstName: 100, lastName: 100, email: 254, company: 150, message: 2000 } as const;
+    for (const [k, max] of Object.entries(limits)) {
+      if ((formData[k as keyof typeof formData] || "").length > max) {
+        toast({
+          title: "Input too long",
+          description: `${k} must be ${max} characters or fewer.`,
+          variant: "destructive",
+        });
+        return;
+      }
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -36,12 +50,12 @@ const ContactForm = () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          firstName: formData.firstName,
-          lastName: formData.lastName,
-          email: formData.email,
-          company: formData.company,
+          firstName: formData.firstName.trim(),
+          lastName: formData.lastName.trim(),
+          email: formData.email.trim(),
+          company: formData.company.trim(),
           product: formData.product,
-          message: formData.message,
+          message: formData.message.trim(),
           timestamp: new Date().toISOString(),
           type: 'contact_form'
         })
@@ -92,6 +106,7 @@ const ContactForm = () => {
               placeholder="John" 
               value={formData.firstName}
               onChange={handleChange}
+              maxLength={100}
               required
             />
           </div>
@@ -102,6 +117,7 @@ const ContactForm = () => {
               placeholder="Doe" 
               value={formData.lastName}
               onChange={handleChange}
+              maxLength={100}
               required
             />
           </div>
@@ -115,6 +131,7 @@ const ContactForm = () => {
             placeholder="john@company.com" 
             value={formData.email}
             onChange={handleChange}
+            maxLength={254}
             required
           />
         </div>
@@ -126,6 +143,7 @@ const ContactForm = () => {
             placeholder="Your Company Name" 
             value={formData.company}
             onChange={handleChange}
+            maxLength={150}
           />
         </div>
         
@@ -156,6 +174,7 @@ const ContactForm = () => {
             className="min-h-[120px]"
             value={formData.message}
             onChange={handleChange}
+            maxLength={2000}
             required
           />
         </div>

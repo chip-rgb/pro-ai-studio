@@ -25,12 +25,19 @@ const FreeGuideSection = () => {
       toast({ title: "Missing Information", description: "Please enter your name and email.", variant: "destructive" });
       return;
     }
+    const limits = { name: 100, email: 254, company: 150 } as const;
+    for (const [k, max] of Object.entries(limits)) {
+      if ((formData[k as keyof typeof formData] || "").length > max) {
+        toast({ title: "Input too long", description: `${k} must be ${max} characters or fewer.`, variant: "destructive" });
+        return;
+      }
+    }
     setIsSubmitting(true);
     try {
       const response = await fetch('https://hook.eu2.make.com/a5drq12s43m98moybfy7bs6ig8kavgpm', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: formData.name, email: formData.email, company: formData.company, timestamp: new Date().toISOString(), action: 'download_guide', source: 'website' })
+        body: JSON.stringify({ name: formData.name.trim(), email: formData.email.trim(), company: formData.company.trim(), timestamp: new Date().toISOString(), action: 'download_guide', source: 'website' })
       });
       if (response.ok) {
         toast({ title: "Guide Sent!", description: "Check your email (and spam folder)." });
@@ -78,15 +85,15 @@ const FreeGuideSection = () => {
             <div className="space-y-4">
               <div className="relative">
                 <User className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input type="text" name="name" placeholder="Your Name*" value={formData.name} onChange={handleInputChange} className="pl-10" />
+                <Input type="text" name="name" placeholder="Your Name*" value={formData.name} onChange={handleInputChange} maxLength={100} className="pl-10" />
               </div>
               <div className="relative">
                 <Mail className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input type="email" name="email" placeholder="Email*" value={formData.email} onChange={handleInputChange} className="pl-10" />
+                <Input type="email" name="email" placeholder="Email*" value={formData.email} onChange={handleInputChange} maxLength={254} className="pl-10" />
               </div>
               <div className="relative">
                 <Building className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground w-4 h-4" />
-                <Input type="text" name="company" placeholder="Company (Optional)" value={formData.company} onChange={handleInputChange} className="pl-10" />
+                <Input type="text" name="company" placeholder="Company (Optional)" value={formData.company} onChange={handleInputChange} maxLength={150} className="pl-10" />
               </div>
               <Button variant="hero" size="xl" className="w-full" disabled={isSubmitting} onClick={handleSubmit}>
                 <Download className="mr-2 w-4 h-4" />
