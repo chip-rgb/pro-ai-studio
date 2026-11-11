@@ -44,7 +44,7 @@ const FreeGuideSection = () => {
         setFormData({ name: '', email: '', company: '' });
       } else { throw new Error('Failed'); }
     } catch {
-      toast({ title: "Temporary Issue", description: "Email us at aisolutions963@gmail.com and we'll send it.", variant: "destructive" });
+      toast({ title: "Temporary Issue", description: "Email us at contactus@aisolutions963.com and we'll send it.", variant: "destructive" });
     } finally { setIsSubmitting(false); }
   };
 
