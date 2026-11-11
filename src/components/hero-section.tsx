@@ -22,7 +22,7 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => (
         <div className="relative animate-scale-in">
           <div className="relative rounded-2xl overflow-hidden border border-border shadow-elegant motion-safe:animate-[heroFloat_9s_ease-in-out_infinite] motion-reduce:animate-none">
             <img
-              src="/images/hero-operations.png"
+              src="/hero-operations.png"
               alt="A modern workspace with a visual overview of connected business operations"
               width={1536}
               height={1024}
