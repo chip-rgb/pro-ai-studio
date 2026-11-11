@@ -17,14 +17,11 @@ import { trackEvent } from "@/lib/analytics";
 import BookingModal from "@/components/booking-modal";
 
 const PRODUCT_OPTIONS = [
-  { value: "consultation", label: "Book a Consultation" },
-  { value: "chatbot", label: "AI chat bot integration — $299" },
-  { value: "leads", label: "Leads generation automation — $399" },
-  { value: "data-sync", label: "Data syncing solutions — $299" },
-  { value: "email-followup", label: "Email follow-up automation — $249" },
-  { value: "growth-suite", label: "Business Growth Suite — $1,497" },
-  { value: "enterprise", label: "Enterprise Domination — $4,997" },
-  { value: "custom", label: "Custom Solution" },
+  { value: "consultation", label: "Discuss an operational challenge" },
+  { value: "workflow", label: "Process & workflow improvement" },
+  { value: "visibility", label: "Operational visibility" },
+  { value: "integration", label: "Systems integration & automation" },
+  { value: "custom", label: "Custom operational system" },
 ] as const;
 
 const leadSchema = z.object({
@@ -99,7 +96,7 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
     } catch {
       toast({
         title: "Something went wrong",
-        description: "Please try again or email aisolutions963@gmail.com",
+        description: "Please try again or email contactus@aisolutions963.com",
         variant: "destructive",
       });
     } finally {
@@ -114,7 +111,7 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
           <CheckCircle2 className="w-14 h-14 text-primary mx-auto mb-4" />
           <h3 className="text-2xl font-bold mb-2">You're in. Let's book the call.</h3>
           <p className="text-muted-foreground mb-6">
-            We received your details. Pick a time below to talk through your automation goals.
+            We received your details. Pick a time below to discuss your operational needs.
           </p>
           <Button variant="hero" size="lg" onClick={() => setBookingOpen(true)}>
             Choose a time <ArrowRight className="ml-2 w-4 h-4" />
@@ -139,7 +136,7 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
       >
         <div className="space-y-1">
           <h3 className="text-2xl font-bold">Book your free strategy call</h3>
-          <p className="text-sm text-muted-foreground">Tell us about your goals — takes 30 seconds.</p>
+          <p className="text-sm text-muted-foreground">Tell us a little about your business and what needs to work better.</p>
         </div>
 
         <div>
@@ -191,7 +188,7 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
             }}
           >
             <SelectTrigger aria-invalid={!!errors.product}>
-              <SelectValue placeholder="What are you interested in?" />
+              <SelectValue placeholder="What would you like to improve?" />
             </SelectTrigger>
             <SelectContent>
               {PRODUCT_OPTIONS.map((opt) => (
@@ -206,7 +203,7 @@ const LeadForm = ({ source = "form", id = "lead-form" }: LeadFormProps) => {
 
         <div>
           <Textarea
-            placeholder="Notes (optional) — anything you'd like us to know"
+            placeholder="Where does work or information get stuck? (optional)"
             value={data.goal}
             onChange={handleChange("goal")}
             aria-invalid={!!errors.goal}
