@@ -83,7 +83,6 @@ const About = () => {
 
       {/* Hero */}
       <section className="relative overflow-hidden px-6 pb-20 pt-28 md:pb-28">
-        <div className="pointer-events-none absolute inset-0 bg-gradient-glow opacity-30" />
         <div className="container relative mx-auto">
           <div className="grid items-center gap-14 lg:grid-cols-2">
             <div className="max-w-2xl space-y-7 animate-fade-in">
@@ -109,8 +108,7 @@ const About = () => {
 
             {/* Operational workflow visual */}
             <div className="relative mx-auto w-full max-w-xl animate-scale-in">
-              <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
-              <div className="relative space-y-4 rounded-3xl border border-border bg-card/90 p-5 shadow-premium backdrop-blur sm:p-7">
+              <div className="relative space-y-4 rounded-2xl border border-border bg-card p-5 shadow-elegant sm:p-7">
                 <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
