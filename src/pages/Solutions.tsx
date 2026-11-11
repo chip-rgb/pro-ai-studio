@@ -89,9 +89,9 @@ const Solutions = () => {
             {solutions.map((solution) => (
               <article
                 key={solution.title}
-                className="bg-gradient-card border border-border/50 rounded-2xl overflow-hidden glass-effect hover-lift"
+                className="bg-card border border-border rounded-2xl overflow-hidden hover-lift"
               >
-                <div className="h-48 md:h-56 bg-muted overflow-hidden">
+                <div className="h-48 md:h-56 bg-muted overflow-hidden border-b border-border">
                   <img
                     src={solution.image}
                     alt={solution.title}
