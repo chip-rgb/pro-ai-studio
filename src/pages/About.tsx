@@ -4,37 +4,74 @@ import Footer from "@/components/footer";
 import ChatWidget from "@/components/chat-widget";
 import BookingModal from "@/components/booking-modal";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Brain, BarChart3, Settings, Rocket, Target, Heart, Sparkles } from "lucide-react";
-import aboutHero from "@/assets/automation-padel.png";
+import {
+  ArrowRight,
+  Workflow,
+  Search,
+  ClipboardList,
+  Settings,
+  RefreshCw,
+  Users,
+  Target,
+  Lightbulb,
+  Network,
+} from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
 
-const PILLARS = [
-  { icon: Brain, label: "AI Automation" },
-  { icon: BarChart3, label: "Data & Insights" },
-  { icon: Settings, label: "Integration" },
-  { icon: Rocket, label: "Scalability" },
-];
-
-const VALUES = [
+const PRINCIPLES = [
   {
     icon: Target,
-    title: "Outcomes over features",
-    desc: "We don't ship tech for tech's sake. Every system we build ties back to revenue, retention, or hours saved.",
+    title: "Practical over fashionable",
+    desc: "We focus on the operational problem first. Technology is useful only when it makes work clearer, simpler or more reliable.",
   },
   {
-    icon: Heart,
-    title: "Built around your team",
-    desc: "Our systems plug into the tools you already use — no rip-and-replace, no steep learning curve.",
+    icon: Users,
+    title: "Designed for the people doing the work",
+    desc: "A system has to make sense to the team using it. We consider real roles, routines and constraints—not just the ideal process.",
   },
   {
-    icon: Sparkles,
-    title: "Craft, then scale",
-    desc: "We start small, prove the impact, then expand. You see results in weeks, not quarters.",
+    icon: Lightbulb,
+    title: "Understand before building",
+    desc: "We take time to understand how work moves today, where it gets stuck and what a better way of working should look like.",
+  },
+];
+
+const STEPS = [
+  {
+    icon: Search,
+    number: "01",
+    title: "Understand",
+    desc: "Learn how the business operates, who is involved and how information moves between people and tools.",
+  },
+  {
+    icon: Workflow,
+    number: "02",
+    title: "Analyse",
+    desc: "Identify bottlenecks, duplicated effort, unclear responsibilities and gaps in operational visibility.",
+  },
+  {
+    icon: ClipboardList,
+    number: "03",
+    title: "Design",
+    desc: "Define a practical solution around the actual requirements, existing tools and people involved.",
+  },
+  {
+    icon: Settings,
+    number: "04",
+    title: "Implement",
+    desc: "Build or configure the system, connect relevant tools and test it against real workflows.",
+  },
+  {
+    icon: RefreshCw,
+    number: "05",
+    title: "Improve",
+    desc: "Review how the solution works in practice and refine it as the business and its needs evolve.",
   },
 ];
 
 const About = () => {
   const [bookingOpen, setBookingOpen] = useState(false);
+
   const openBooking = () => {
     trackEvent("booking_click", { source: "about" });
     setBookingOpen(true);
@@ -45,121 +82,208 @@ const About = () => {
       <Navigation onBook={openBooking} />
 
       {/* Hero */}
-      <section className="relative pt-28 pb-16 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" />
-        <div className="container mx-auto relative">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-6 animate-fade-in">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-sm">
-                <Sparkles className="w-3.5 h-3.5 text-primary" />
-                <span className="text-primary font-medium">About AI Solutions</span>
+      <section className="relative overflow-hidden px-6 pb-20 pt-28 md:pb-28">
+        <div className="pointer-events-none absolute inset-0 bg-gradient-glow opacity-30" />
+        <div className="container relative mx-auto">
+          <div className="grid items-center gap-14 lg:grid-cols-2">
+            <div className="max-w-2xl space-y-7 animate-fade-in">
+              <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary">
+                <Network className="h-4 w-4" />
+                About AISolutions
               </div>
 
-              <h1 className="font-bold leading-[1.05]">
-                <span className="gradient-text">AI</span> Solutions
+              <h1 className="text-4xl font-bold leading-[1.08] tracking-tight md:text-5xl xl:text-6xl">
+                Better operations start with{" "}
+                <span className="gradient-text">understanding how work actually happens.</span>
               </h1>
 
-              <p className="text-sm font-semibold tracking-[0.3em] text-muted-foreground uppercase">
-                Automate. Innovate. Elevate.
+              <p className="max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+                We help businesses improve workflows, connect disconnected operations and build
+                practical systems around the way their teams work.
               </p>
 
-              <p className="text-lg md:text-xl text-muted-foreground max-w-xl leading-relaxed">
-                We help businesses streamline operations, integrate intelligent systems,
-                and scale with AI-powered automation.
-              </p>
+              <Button variant="hero" size="lg" onClick={openBooking}>
+                Book a Call <ArrowRight className="ml-1 h-5 w-5" />
+              </Button>
+            </div>
 
-              <p className="text-base md:text-lg font-semibold text-primary tracking-wide">
-                Smarter workflows. Stronger growth.
-              </p>
-
-              <div className="w-16 h-0.5 bg-primary rounded-full" />
-
-              {/* Pillars */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-4">
-                {PILLARS.map((p) => (
-                  <div key={p.label} className="flex flex-col items-center text-center gap-2">
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
-                      <p.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <span className="text-[11px] font-semibold tracking-wider uppercase text-muted-foreground">
-                      {p.label}
-                    </span>
+            {/* Operational workflow visual */}
+            <div className="relative mx-auto w-full max-w-xl animate-scale-in">
+              <div className="absolute -inset-8 rounded-full bg-primary/10 blur-3xl" />
+              <div className="relative space-y-4 rounded-3xl border border-border bg-card/90 p-5 shadow-premium backdrop-blur sm:p-7">
+                <div className="flex items-center justify-between gap-3 border-b border-border pb-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                      The bigger picture
+                    </p>
+                    <p className="mt-1 text-lg font-bold">One connected operation</p>
                   </div>
-                ))}
-              </div>
-
-              <div className="pt-2">
-                <Button variant="hero" size="lg" onClick={openBooking}>
-                  Book a Call <ArrowRight className="ml-1 w-5 h-5" />
-                </Button>
-              </div>
-            </div>
-
-            <div className="relative animate-scale-in">
-              <div className="absolute -inset-6 bg-gradient-primary opacity-20 blur-3xl rounded-full" />
-              <div className="relative rounded-3xl overflow-hidden border border-border shadow-premium">
-                <img
-                  src={aboutHero}
-                  alt="AI automation visualized on a padel court"
-                  width={1536}
-                  height={864}
-                  className="w-full h-auto object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission */}
-      <section className="py-20 px-6 bg-muted/30">
-        <div className="container mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Our <span className="gradient-text">mission</span>
-          </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
-            Small and mid-sized businesses lose hours every week to manual work, missed leads,
-            and disconnected tools. We exist to fix that — building custom AI systems that quietly
-            do the busywork so your team can focus on the work that actually grows the business.
-          </p>
-        </div>
-      </section>
-
-      {/* Values */}
-      <section className="py-20 px-6">
-        <div className="container mx-auto max-w-5xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-3">
-              How we <span className="gradient-text">work</span>
-            </h2>
-            <p className="text-muted-foreground">The principles behind every system we build.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {VALUES.map((v) => (
-              <div key={v.title} className="bg-card border border-border rounded-2xl p-6 hover-lift">
-                <div className="w-11 h-11 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
-                  <v.icon className="w-5 h-5 text-primary" />
+                  <div className="rounded-xl bg-primary/10 p-3 text-primary">
+                    <Workflow className="h-6 w-6" />
+                  </div>
                 </div>
-                <h3 className="text-lg font-bold mb-2">{v.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{v.desc}</p>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-2xl border border-border bg-background p-4">
+                    <Users className="mb-3 h-5 w-5 text-primary" />
+                    <p className="font-semibold">People</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      Clear roles and handovers
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-background p-4">
+                    <Workflow className="mb-3 h-5 w-5 text-primary" />
+                    <p className="font-semibold">Processes</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      Work that moves with clarity
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-background p-4">
+                    <Network className="mb-3 h-5 w-5 text-primary" />
+                    <p className="font-semibold">Information</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      Updates in the right place
+                    </p>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-background p-4">
+                    <Settings className="mb-3 h-5 w-5 text-primary" />
+                    <p className="font-semibold">Systems</p>
+                    <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
+                      Tools that support the work
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-3 rounded-2xl bg-primary/10 p-4">
+                  <div className="rounded-xl bg-primary p-2 text-primary-foreground">
+                    <Target className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-semibold">A clearer way to operate</p>
+                    <p className="text-xs text-muted-foreground">
+                      Designed around the business—not the other way around
+                    </p>
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Why we exist */}
+      <section className="bg-muted/30 px-6 py-20 md:py-24">
+        <div className="container mx-auto grid max-w-6xl gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+          <div>
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              Why AISolutions exists
+            </p>
+            <h2 className="text-3xl font-bold leading-tight md:text-4xl">
+              Growth shouldn't mean more operational friction.
+            </h2>
+          </div>
+          <div className="space-y-5 text-lg leading-relaxed text-muted-foreground">
+            <p>
+              As a business grows, its work becomes more interconnected. More people, more orders,
+              more handovers and more information to keep track of.
+            </p>
+            <p>
+              But the processes and tools behind that work do not always grow with it. Updates end
+              up scattered across messages and spreadsheets. Teams lose visibility. Small delays
+              become recurring problems.
+            </p>
+            <p className="font-medium text-foreground">
+              AISolutions exists to help make those operations clearer, more connected and easier
+              to manage.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Philosophy */}
+      <section className="px-6 py-20 md:py-24">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mx-auto mb-12 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              What guides us
+            </p>
+            <h2 className="text-3xl font-bold md:text-4xl">
+              Understand before <span className="gradient-text">automating.</span>
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              The right solution starts with the reality of the business—not with a technology
+              looking for a problem.
+            </p>
+          </div>
+
+          <div className="grid gap-5 md:grid-cols-3">
+            {PRINCIPLES.map((principle) => (
+              <article
+                key={principle.title}
+                className="rounded-2xl border border-border bg-card p-6 transition-transform duration-300 hover:-translate-y-1"
+              >
+                <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                  <principle.icon className="h-5 w-5" />
+                </div>
+                <h3 className="mb-2 text-lg font-bold">{principle.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{principle.desc}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* How we work */}
+      <section className="bg-muted/30 px-6 py-20 md:py-24">
+        <div className="container mx-auto max-w-6xl">
+          <div className="mb-12 max-w-2xl">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+              Our approach
+            </p>
+            <h2 className="text-3xl font-bold md:text-4xl">
+              From operational problem to <span className="gradient-text">practical solution.</span>
+            </h2>
+            <p className="mt-4 leading-relaxed text-muted-foreground">
+              We follow a structured process so that what gets built is grounded in how your
+              business actually works.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {STEPS.map((step) => (
+              <article
+                key={step.number}
+                className="rounded-2xl border border-border bg-card p-5"
+              >
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="text-sm font-bold tracking-widest text-primary">
+                    {step.number}
+                  </span>
+                  <step.icon className="h-5 w-5 text-primary" />
+                </div>
+                <h3 className="mb-2 text-lg font-bold">{step.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{step.desc}</p>
+              </article>
             ))}
           </div>
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-20 px-6 bg-muted/30">
+      <section className="px-6 py-20 md:py-24">
         <div className="container mx-auto max-w-3xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
-            Ready to <span className="gradient-text">automate what's slowing you down?</span>
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-primary">
+            Start with a conversation
+          </p>
+          <h2 className="text-3xl font-bold md:text-4xl">
+            Let's understand what's making your operations harder than they need to be.
           </h2>
-          <p className="text-lg text-muted-foreground mb-6">
-            Book a free 30-minute strategy call and we'll map out your highest-impact automations.
+          <p className="mx-auto mb-7 mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+            Tell us how work currently happens in your business, where things get stuck and what
+            you would like to improve.
           </p>
           <Button variant="hero" size="xl" onClick={openBooking}>
-            Book a Call <ArrowRight className="ml-1 w-5 h-5" />
+            Book a Call <ArrowRight className="ml-1 h-5 w-5" />
           </Button>
         </div>
       </section>
