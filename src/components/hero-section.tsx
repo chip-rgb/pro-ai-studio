@@ -4,7 +4,6 @@ import heroImg from "@/assets/hero-consultant.png";
 
 const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => (
   <section className="relative pt-28 pb-14 px-6 overflow-hidden">
-    <div className="absolute inset-0 bg-gradient-glow opacity-40 pointer-events-none" />
     <div className="container mx-auto relative">
       <div className="grid lg:grid-cols-2 gap-12 items-center">
         <div className="space-y-6 animate-fade-in">
@@ -27,8 +26,7 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => (
           </div>
         </div>
         <div className="relative animate-scale-in">
-          <div className="absolute -inset-6 bg-gradient-primary opacity-20 blur-3xl rounded-full" />
-          <div className="relative rounded-3xl overflow-hidden border border-border shadow-premium">
+          <div className="relative rounded-2xl overflow-hidden border border-border shadow-elegant">
             <img src={heroImg} alt="Business team reviewing an operational workflow" width={1536} height={1024} className="w-full h-[420px] md:h-[520px] object-cover object-center" />
           </div>
         </div>
