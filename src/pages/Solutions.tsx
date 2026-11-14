@@ -3,47 +3,40 @@ import Navigation from "@/components/navigation";
 import Footer from "@/components/footer";
 import ContactForm from "@/components/contact-form";
 import ChatWidget from "@/components/chat-widget";
-import automationDashboard from "@/assets/automation-dashboard.jpg";
-import chatbotMockup from "@/assets/chatbot-mockup.jpg";
-import emailAutomation from "@/assets/email-automation.jpg";
-import dataSyncDashboard from "@/assets/data-sync-dashboard.jpg";
 import {
-  LayoutDashboard,
+  Package,
+  ListChecks,
   Workflow,
-  Plug,
-  Blocks,
+  Bell,
+  LayoutDashboard,
   ArrowRight,
   Check
 } from "lucide-react";
 
-const solutions = [
+const capabilities = [
   {
-    title: "Operational Visibility",
-    description: "Bring orders, projects, updates and responsibilities into a clearer operational view. Help your team understand what is happening, what is delayed and what needs attention.",
-    image: automationDashboard,
-    icon: LayoutDashboard,
-    examples: ["Order and project tracking", "Shared status dashboards", "Clear responsibilities and updates"]
+    title: "Materials and purchasing",
+    description: "Keep track of material requests, purchase progress, deliveries and shortages.",
+    examples: ["What has been requested or ordered", "What has arrived and what is missing", "Which jobs are waiting for materials"],
+    icon: Package
   },
   {
-    title: "Workflow Improvement & Automation",
-    description: "Understand how work moves between people and departments, improve the process and automate repetitive steps where it makes sense.",
-    image: emailAutomation,
-    icon: Workflow,
-    examples: ["Reduce repetitive admin", "Improve handoffs between teams", "Make recurring processes more consistent"]
+    title: "Tasks and responsibilities",
+    description: "Give each task a clear owner and make its progress easy for the people involved to check.",
+    examples: ["Who is responsible for the next step", "What is completed or still pending", "Tasks that need attention"],
+    icon: ListChecks
   },
   {
-    title: "Systems Integration",
-    description: "Connect the tools your business already uses so information is easier to share, maintain and act on.",
-    image: dataSyncDashboard,
-    icon: Plug,
-    examples: ["Connect existing business tools", "Reduce duplicate data entry", "Keep important information aligned"]
+    title: "Orders and department progress",
+    description: "Follow an order from its first requirements through design, procurement, production and delivery.",
+    examples: ["Current status of each order or project", "Approvals and changes", "Work waiting on another department"],
+    icon: Workflow
   },
   {
-    title: "Custom Operational Systems",
-    description: "When off-the-shelf tools do not fit the way your business works, design a practical system around your actual requirements.",
-    image: chatbotMockup,
-    icon: Blocks,
-    examples: ["Custom internal applications", "Role-based operational dashboards", "Solutions shaped around your workflow"]
+    title: "Follow-ups and management overview",
+    description: "Bring pending actions into view so managers do not have to chase every update themselves.",
+    examples: ["Open questions and outstanding approvals", "Upcoming actions and delays", "A shared overview of active work"],
+    icon: Bell
   }
 ];
 
@@ -59,16 +52,16 @@ const Solutions = () => {
       <section className="pt-32 pb-16 px-6">
         <div className="container mx-auto text-center max-w-4xl">
           <p className="text-sm font-semibold tracking-[0.18em] uppercase text-primary mb-4">
-            AISolutions
+            The AISolutions platform
           </p>
           <h1 className="text-4xl md:text-6xl font-bold mb-6">
-            Solutions built around <span className="gradient-text">how your business works.</span>
+            Keep your orders, materials and <span className="gradient-text">teams on the same page.</span>
           </h1>
           <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto mb-8">
-            From improving a single workflow to connecting wider operations, we design practical systems around your team's real processes and requirements.
+            AISolutions builds a tailored platform that helps you follow work across departments. See what is in progress, what is waiting, who is responsible and what needs a follow-up, all in one place.
           </p>
           <Button variant="hero" size="lg" onClick={bookCall}>
-            Discuss Your Operations
+            Discuss Your Operation
             <ArrowRight className="ml-2 h-4 w-4" />
           </Button>
         </div>
@@ -78,46 +71,33 @@ const Solutions = () => {
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">
-              What we <span className="gradient-text">can improve</span>
+              What your team can <span className="gradient-text">track in one place</span>
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Every business is different. These are the areas we work across—not fixed packages or one-size-fits-all products.
+            <p className="text-muted-foreground text-lg max-w-3xl mx-auto">
+              These are common parts of an operation we can bring together. We agree the exact features, access and workflow with you before development begins.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {solutions.map((solution) => (
-              <article
-                key={solution.title}
-                className="bg-card border border-border rounded-2xl overflow-hidden hover-lift"
-              >
-                <div className="h-48 md:h-56 bg-muted overflow-hidden border-b border-border">
-                  <img
-                    src={solution.image}
-                    alt={solution.title}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
-                </div>
-                <div className="p-6 md:p-7">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
-                      <solution.icon className="w-5 h-5 text-primary" />
-                    </div>
-                    <h3 className="text-xl font-bold">{solution.title}</h3>
+            {capabilities.map((item) => (
+              <article key={item.title} className="bg-card border border-border rounded-2xl p-6 md:p-7 hover-lift">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+                    <item.icon className="w-5 h-5 text-primary" />
                   </div>
-                  <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5">
-                    {solution.description}
-                  </p>
-                  <ul className="space-y-2">
-                    {solution.examples.map((example) => (
-                      <li key={example} className="flex items-start gap-2 text-sm">
-                        <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
-                        <span>{example}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <h3 className="text-xl font-bold">{item.title}</h3>
                 </div>
+                <p className="text-sm md:text-base text-muted-foreground leading-relaxed mb-5">
+                  {item.description}
+                </p>
+                <ul className="space-y-2">
+                  {item.examples.map((example) => (
+                    <li key={example} className="flex items-start gap-2 text-sm">
+                      <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
+                      <span>{example}</span>
+                    </li>
+                  ))}
+                </ul>
               </article>
             ))}
           </div>
@@ -129,19 +109,19 @@ const Solutions = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
             <div className="pt-2">
               <p className="text-sm font-semibold tracking-[0.16em] uppercase text-primary mb-3">
-                Start with the problem
+                Built around your business
               </p>
               <h2 className="text-3xl md:text-4xl font-bold mb-5">
-                The right solution starts with <span className="gradient-text">understanding the work.</span>
+                One clear view, shaped around <span className="gradient-text">how your teams work.</span>
               </h2>
               <p className="text-muted-foreground leading-relaxed mb-6">
-                We first learn how your current processes work, where information gets stuck and what your team needs. Then we define a suitable approach, scope the work and agree on the next steps before implementation.
+                This is not a generic software package with a fixed set of screens. We first understand how your orders, materials, tasks and updates move between departments. Then we agree what the platform should track, who needs access and what is included in the project.
               </p>
               <ul className="space-y-3 mb-8">
                 {[
-                  "No assumption that every problem needs AI",
-                  "A solution shaped around your existing workflow",
-                  "Clear scope before development begins"
+                  "A clear scope before development begins",
+                  "Views and features based on each team's responsibilities",
+                  "Can work alongside tools you already use where appropriate"
                 ].map((item) => (
                   <li key={item} className="flex items-start gap-3 text-sm">
                     <Check className="w-4 h-4 text-primary mt-0.5 shrink-0" />
