@@ -1,15 +1,15 @@
-import { MessageSquare, Workflow, Wrench } from "lucide-react";
+import { MessageSquare, LayoutDashboard, Wrench } from "lucide-react";
 const STEPS = [
-  { icon: MessageSquare, title: "Understand", desc: "We learn how your business operates, how information moves between people and tools, and where work gets delayed or lost." },
-  { icon: Workflow, title: "Design", desc: "We map the current workflow, identify what needs to change, and define a practical solution around your team's actual needs." },
-  { icon: Wrench, title: "Implement", desc: "We build and test the agreed solution, then introduce it into the workflow with the people who will use it." },
+  { icon: MessageSquare, title: "Understand your operation", desc: "We learn how orders move through your business, what each department needs to track and where updates or follow-ups are currently handled." },
+  { icon: LayoutDashboard, title: "Shape your platform", desc: "We agree what should be visible in one place: for example, order status, material readiness, assigned tasks, responsibilities and pending actions." },
+  { icon: Wrench, title: "Build and introduce it", desc: "We configure and build the agreed system, test it with your team and help put it into everyday use." },
 ];
 const HowItWorks = () => (
   <section id="how-it-works" className="py-14 px-6">
     <div className="container mx-auto max-w-5xl">
       <div className="text-center mb-14">
-        <h2 className="text-4xl md:text-5xl font-bold mb-4">How it <span className="gradient-text">works</span></h2>
-        <p className="text-lg text-muted-foreground">Understand the work first. Improve it with a clear plan.</p>
+        <h2 className="text-4xl md:text-5xl font-bold mb-4">A platform shaped around <span className="gradient-text">your operation</span></h2>
+        <p className="text-lg text-muted-foreground">We agree what your teams need to follow, then build the right system around it.</p>
       </div>
       <div className="grid md:grid-cols-3 gap-6">
         {STEPS.map((s, i) => (
