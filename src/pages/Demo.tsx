@@ -3,7 +3,7 @@ import {
   Activity, ArrowDownRight, ArrowUpRight, Bell, CalendarDays, Check,
   CheckCircle2, ChevronRight, CircleAlert, Clock3, Factory, FileText,
   LayoutDashboard, Menu, MessageSquare, Package, Search, ShieldCheck,
-  ShoppingBag, Users, Wallet, X, Megaphone, CalendarCheck, Languages
+  ShoppingBag, Wallet, X, Megaphone, CalendarCheck, Languages
 } from "lucide-react";
 
 type Lang = "en" | "fr";
