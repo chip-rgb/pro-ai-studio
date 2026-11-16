@@ -27,28 +27,17 @@ const Navigation = ({ onBook }: NavigationProps = {}) => {
           </a>
 
           <div className="hidden md:flex items-center space-x-8">
-            <a href={window.location.pathname === "/" ? "#how-it-works" : "/#how-it-works"} className="text-muted-foreground hover:text-primary transition-colors">
-              How it works
-            </a>
-            <a href={window.location.pathname === "/" ? "#services" : "/#services"} className="text-muted-foreground hover:text-primary transition-colors">
-              Services
-            </a>
-            <a href="/solutions" className="text-muted-foreground hover:text-primary transition-colors">
-              Solutions
-            </a>
-            <a href="/about" className="text-muted-foreground hover:text-primary transition-colors">
-              About
-            </a>
-            <a href="/faqs" className="text-muted-foreground hover:text-primary transition-colors">
-              FAQs
-            </a>
+            <a href={window.location.pathname === "/" ? "#how-it-works" : "/#how-it-works"} className="text-muted-foreground hover:text-primary transition-colors">How it works</a>
+            <a href={window.location.pathname === "/" ? "#services" : "/#services"} className="text-muted-foreground hover:text-primary transition-colors">Services</a>
+            <a href="/solutions" className="text-muted-foreground hover:text-primary transition-colors">Solutions</a>
+            <a href="/about" className="text-muted-foreground hover:text-primary transition-colors">About</a>
+            <a href="/faqs" className="text-muted-foreground hover:text-primary transition-colors">FAQs</a>
+            <a href="/demo" className="font-semibold text-primary hover:opacity-80 transition-opacity">Live Demo</a>
           </div>
 
           <div className="flex items-center space-x-4">
             <ThemeToggle />
-            <Button variant="hero" size="lg" className="hidden md:inline-flex" onClick={handleBook}>
-              Book a Call
-            </Button>
+            <Button variant="hero" size="lg" className="hidden md:inline-flex" onClick={handleBook}>Book a Call</Button>
             <MobileMenu />
           </div>
         </div>
