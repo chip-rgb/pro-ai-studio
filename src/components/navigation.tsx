@@ -1,3 +1,4 @@
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import ThemeToggle from "@/components/theme-toggle";
 import MobileMenu from "@/components/mobile-menu";
@@ -9,6 +10,7 @@ interface NavigationProps {
 }
 
 const Navigation = ({ onBook }: NavigationProps = {}) => {
+  const { pathname } = useLocation();
   const handleBook = () => {
     trackEvent("booking_click", { source: "nav" });
     if (onBook) onBook();
@@ -27,10 +29,10 @@ const Navigation = ({ onBook }: NavigationProps = {}) => {
           </a>
 
           <div className="hidden md:flex items-center space-x-8">
-            <a href={window.location.pathname === "/" ? "#how-it-works" : "/#how-it-works"} className="text-muted-foreground hover:text-primary transition-colors">
+            <a href={pathname === "/" ? "#how-it-works" : "/#how-it-works"} className="text-muted-foreground hover:text-primary transition-colors">
               How it works
             </a>
-            <a href={window.location.pathname === "/" ? "#services" : "/#services"} className="text-muted-foreground hover:text-primary transition-colors">
+            <a href={pathname === "/" ? "#services" : "/#services"} className="text-muted-foreground hover:text-primary transition-colors">
               Services
             </a>
             <a href="/solutions" className="text-muted-foreground hover:text-primary transition-colors">
