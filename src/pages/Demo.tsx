@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 
 type Lang = "en" | "fr";
-type Section = "overview" | "orders" | "announcements" | "schedule" | "followups" | "updates";
+type Section = "overview" | "orders" | "materials" | "tasks" | "announcements" | "schedule" | "followups" | "updates";
 type Order = {
   id: string; client: string; item: string; stage: string; progress: number;
   due: string; owner: string; amount: number;
@@ -33,10 +33,10 @@ const copy = {
   en: {
     demo: "Live product demo", owner: "Owner workspace", date: "Monday, 16 November 2026",
     greeting: "Good morning, Mr Ben Amor", workspace: "WORKSPACE",
-    nav: { overview: "Overview", orders: "Orders", announcements: "Announcements", schedule: "Team schedule", followups: "Follow-ups", updates: "Activity" },
+    nav: { overview: "Overview", orders: "Orders", materials: "Materials", tasks: "Tasks", announcements: "Announcements", schedule: "Team schedule", followups: "Follow-ups", updates: "Activity" },
     tagline: "Your operations, in one place", taglineDesc: "Track orders, teams and pending actions without calling every department.",
-    headings: { overview: "Here's what's happening in your workshop.", orders: "Order tracking", announcements: "Announcements", schedule: "Employee schedule", followups: "Follow-ups to make", updates: "Recent activity" },
-    subs: { overview: "A clear view of your business, without chasing updates.", orders: "See the status and progress of every order.", announcements: "Important messages shared with the whole team.", schedule: "See who's working, where, and on what.", followups: "Keep important calls, approvals and client updates from slipping." , updates: "Changes reported by your teams, all in one place." },
+    headings: { overview: "Here's what's happening in your workshop.", orders: "Order tracking", materials: "Material tracking", tasks: "Task management", announcements: "Announcements", schedule: "Employee schedule", followups: "Follow-ups to make", updates: "Recent activity" },
+    subs: { overview: "A clear view of your business, without chasing updates.", orders: "See the status and progress of every order.", materials: "See what has been requested, received or is still holding up an order.", tasks: "See each action, its owner, deadline and current status.", announcements: "Important messages shared with the whole team.", schedule: "See who's working, where, and on what.", followups: "Keep important calls, approvals and client updates from slipping." , updates: "Changes reported by your teams, all in one place." },
     metrics: ["Active orders", "Tasks due today", "Overdue orders", "Payments expected"],
     metricNotes: ["2 new this week", "3 priority tasks", "Needs your attention", "Across 3 orders"],
     attention: "Orders needing attention", attentionSub: "Jobs that need your attention", all: "View all",
@@ -44,7 +44,7 @@ const copy = {
     recent: "Recent activity", recentSub: "What changed in your workshop", seeActivity: "View activity",
     orderList: "All orders", records: "orders in your workshop", search: "Search orders...",
     noOrders: "No orders match this search.", status: { "In production": "In production", Waiting: "Waiting", Overdue: "Overdue", Completed: "Completed" },
-    announcementsSub: "Updates from management and department leads",
+    materialsSub: "Track material requests and deliveries linked to active orders", materialsData: [["Oak panels", "ORD-0248", "24 sheets", "Partially received", "18 of 24 received · 6 expected tomorrow"], ["Hinges and fittings", "ORD-0246", "48 units", "Waiting", "Supplier delivery not yet confirmed"], ["MDF boards", "ORD-0247", "12 boards", "Received", "All items checked in"], ["Veneer sheets", "ORD-0245", "16 sheets", "Needs follow-up", "Delivery date requires confirmation"]], materialLabels: { item: "Material", order: "Order", quantity: "Quantity", note: "Delivery update" }, tasksSub: "Actions assigned to a person or department, with clear deadlines", taskLabels: { owner: "Responsible", due: "Deadline" }, announcementsSub: "Updates from management and department leads",
     announcementsData: [
       ["Workshop safety briefing", "All workshop employees", "Tomorrow · 08:00", "Please attend the weekly safety briefing before production starts. New PPE stock is available from the workshop supervisor.", "Important"],
       ["Material delivery confirmed", "Procurement · Karim", "Today · 09:15", "The oak panels for ORD-0248 are expected tomorrow morning. Please keep the receiving area clear.", "Update"],
@@ -79,10 +79,10 @@ const copy = {
   fr: {
     demo: "Démo du produit", owner: "Espace propriétaire", date: "Lundi 16 novembre 2026",
     greeting: "Bonjour, Monsieur Ben Amor", workspace: "ESPACE DE TRAVAIL",
-    nav: { overview: "Vue d'ensemble", orders: "Commandes", announcements: "Annonces", schedule: "Planning équipe", followups: "Relances", updates: "Activité" },
+    nav: { overview: "Vue d'ensemble", orders: "Commandes", materials: "Matériaux", tasks: "Tâches", announcements: "Annonces", schedule: "Planning équipe", followups: "Relances", updates: "Activité" },
     tagline: "Votre activité, en un seul endroit", taglineDesc: "Suivez les commandes, les équipes et les actions en attente sans appeler chaque service.",
-    headings: { overview: "Voici ce qui se passe dans votre atelier.", orders: "Suivi des commandes", announcements: "Annonces", schedule: "Planning des employés", followups: "Relances à effectuer", updates: "Activité récente" },
-    subs: { overview: "Une vue claire de votre activité, sans courir après les informations.", orders: "Consultez l'état et l'avancement de chaque commande.", announcements: "Les messages importants partagés avec toute l'équipe.", schedule: "Visualisez qui travaille, où et sur quelle tâche.", followups: "Ne laissez plus passer les appels, validations et retours clients.", updates: "Les changements signalés par vos équipes, au même endroit." },
+    headings: { overview: "Voici ce qui se passe dans votre atelier.", orders: "Suivi des commandes", materials: "Suivi des matériaux", tasks: "Gestion des tâches", announcements: "Annonces", schedule: "Planning des employés", followups: "Relances à effectuer", updates: "Activité récente" },
+    subs: { overview: "Une vue claire de votre activité, sans courir après les informations.", orders: "Consultez l'état et l'avancement de chaque commande.", materials: "Visualisez les matériaux demandés, réceptionnés ou encore en attente.", tasks: "Consultez chaque action, son responsable, son échéance et son état.", announcements: "Les messages importants partagés avec toute l'équipe.", schedule: "Visualisez qui travaille, où et sur quelle tâche.", followups: "Ne laissez plus passer les appels, validations et retours clients.", updates: "Les changements signalés par vos équipes, au même endroit." },
     metrics: ["Commandes actives", "À traiter aujourd'hui", "Commandes en retard", "Paiements attendus"],
     metricNotes: ["2 nouvelles cette semaine", "3 tâches prioritaires", "Nécessite votre attention", "Sur 3 commandes"],
     attention: "Commandes à suivre", attentionSub: "Les dossiers qui demandent votre attention", all: "Tout voir",
@@ -90,7 +90,7 @@ const copy = {
     recent: "Activité récente", recentSub: "Ce qui a changé dans votre atelier", seeActivity: "Voir l'activité",
     orderList: "Toutes les commandes", records: "dossiers dans votre atelier", search: "Rechercher une commande...",
     noOrders: "Aucune commande ne correspond à cette recherche.", status: { "In production": "En production", Waiting: "En attente", Overdue: "En retard", Completed: "Terminée" },
-    announcementsSub: "Informations de la direction et des responsables d'équipe",
+    materialsSub: "Suivez les demandes de matériaux et les livraisons liées aux commandes", materialsData: [["Panneaux en chêne", "CMD-0248", "24 panneaux", "Partiellement reçu", "18 sur 24 réceptionnés · 6 attendus demain"], ["Charnières et accessoires", "CMD-0246", "48 unités", "En attente", "Livraison fournisseur non confirmée"], ["Panneaux MDF", "CMD-0247", "12 panneaux", "Réceptionné", "Tous les articles ont été contrôlés"], ["Feuilles de placage", "CMD-0245", "16 feuilles", "À relancer", "La date de livraison reste à confirmer"]], materialLabels: { item: "Matériau", order: "Commande", quantity: "Quantité", note: "Mise à jour livraison" }, tasksSub: "Des actions attribuées à une personne ou un service, avec des échéances claires", taskLabels: { owner: "Responsable", due: "Échéance" }, announcementsSub: "Informations de la direction et des responsables d'équipe",
     announcementsData: [
       ["Briefing sécurité atelier", "Tous les employés de l'atelier", "Demain · 08:00", "Merci de participer au briefing sécurité hebdomadaire avant le début de la production. Le nouveau stock d'équipements de protection est disponible auprès du responsable.", "Important"],
       ["Livraison des matériaux confirmée", "Achats · Karim", "Aujourd'hui · 09:15", "Les panneaux en chêne pour CMD-0248 sont attendus demain matin. Merci de libérer la zone de réception.", "Info"],
@@ -156,7 +156,7 @@ export default function Demo() {
   ), [orders, search]);
   const completeTask = (id: number) => setTasks(current => current.map(task => task.id === id ? { ...task, done: !task.done } : task));
   const navItems = [
-    { id: "overview" as const, icon: LayoutDashboard }, { id: "orders" as const, icon: ShoppingBag },
+    { id: "overview" as const, icon: LayoutDashboard }, { id: "orders" as const, icon: ShoppingBag }, { id: "materials" as const, icon: Package }, { id: "tasks" as const, icon: CheckCircle2 },
     { id: "announcements" as const, icon: Megaphone }, { id: "schedule" as const, icon: CalendarCheck },
     { id: "followups" as const, icon: MessageSquare }, { id: "updates" as const, icon: Activity },
   ];
@@ -216,6 +216,28 @@ export default function Demo() {
         </>}
 
         {section === "orders" && <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"><div className="flex flex-col justify-between gap-3 border-b border-slate-100 p-4 sm:flex-row sm:items-center sm:px-5"><div><h2 className="font-semibold">{t.orderList}</h2><p className="mt-1 text-xs text-slate-500">{orders.length} {t.records}</p></div><div className="relative"><Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" /><input value={search} onChange={e => setSearch(e.target.value)} placeholder={t.search} className="w-full rounded-xl border border-slate-200 py-2.5 pl-9 pr-3 text-sm outline-none focus:border-blue-500 sm:w-64" /></div></div><div className="divide-y divide-slate-100">{filteredOrders.map(order => <button key={order.id} onClick={() => setSelected(order)} className="flex w-full items-center justify-between gap-3 px-4 py-4 text-left hover:bg-slate-50 sm:px-5"><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className="text-xs font-bold">{order.id}</span><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ring-1 ring-inset ${statusStyle[order.status]}`}>{t.status[order.status]}</span></div><p className="mt-1 truncate text-sm font-medium">{order.item} <span className="font-normal text-slate-400">· {order.client}</span></p><div className="mt-2 flex items-center gap-2 text-xs text-slate-500"><span>{order.stage}</span><span>·</span><span>{order.progress}%</span><span className="hidden sm:inline">· {order.due}</span></div></div><ChevronRight size={18} className="shrink-0 text-slate-300" /></button>)}{filteredOrders.length === 0 && <p className="p-8 text-center text-sm text-slate-500">{t.noOrders}</p>}</div></section>}
+
+
+        {section === "materials" && <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+          <div className="border-b border-slate-100 p-5"><p className="text-sm text-slate-500">{t.materialsSub}</p></div>
+          <div className="divide-y divide-slate-100">{t.materialsData.map((row, i) => <article key={i} className="grid gap-2 px-5 py-4 sm:grid-cols-[1.2fr_0.8fr_0.7fr_1fr_1.5fr] sm:items-center">
+            <div><p className="text-sm font-semibold text-slate-800">{row[0]}</p><p className="mt-1 text-xs text-slate-500">{t.materialLabels.item}</p></div>
+            <div><p className="text-sm text-slate-700">{row[1]}</p><p className="mt-1 text-xs text-slate-500">{t.materialLabels.order}</p></div>
+            <div><p className="text-sm text-slate-700">{row[2]}</p><p className="mt-1 text-xs text-slate-500">{t.materialLabels.quantity}</p></div>
+            <div><span className="inline-flex rounded-full bg-blue-50 px-2.5 py-1 text-xs font-semibold text-blue-700">{row[3]}</span></div>
+            <div><p className="text-sm text-slate-600">{row[4]}</p><p className="mt-1 text-xs text-slate-500">{t.materialLabels.note}</p></div>
+          </article>)}</div>
+        </section>}
+
+        {section === "tasks" && <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="mb-4 flex items-center justify-between gap-3"><p className="text-sm text-slate-500">{t.tasksSub}</p><span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{tasks.filter(x => !x.done).length} {t.remaining}</span></div>
+          <div className="space-y-3">{tasks.map(task => <article key={task.id} className="flex flex-col gap-3 rounded-xl border border-slate-100 p-4 sm:flex-row sm:items-center">
+            <button onClick={() => completeTask(task.id)} className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border ${task.done ? "border-emerald-600 bg-emerald-600 text-white" : "border-slate-300 text-transparent hover:border-blue-500"}`} aria-label={t.markDone}><Check size={14} /></button>
+            <div className="min-w-0 flex-1"><p className="text-sm font-semibold text-slate-800">{lang === "fr" ? ({1:"Valider les dimensions finales",2:"Confirmer la livraison des charnières",3:"Contrôler le comptoir d'accueil"}[task.id]) : task.title}</p><p className="mt-1 text-xs text-slate-500">{task.order}</p></div>
+            <div className="grid grid-cols-2 gap-3 text-xs sm:min-w-[220px]"><div><p className="text-slate-400">{t.taskLabels.owner}</p><p className="mt-1 font-medium text-slate-700">{task.person}</p></div><div><p className="text-slate-400">{t.taskLabels.due}</p><p className="mt-1 font-medium text-slate-700">{lang === "fr" ? (task.due === "Today" ? "Aujourd'hui" : "Demain") : task.due}</p></div></div>
+            <span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">{task.done ? t.done : task.urgent ? t.urgent : t.open}</span>
+          </article>)}</div>
+        </section>}
 
         {section === "announcements" && <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><p className="text-sm text-slate-500">{t.announcementsSub}</p><div className="mt-5 space-y-4">{t.announcementsData.map((a, i) => <article key={i} className="rounded-xl border border-slate-100 p-4"><div className="flex items-start gap-3"><span className="rounded-xl bg-blue-50 p-2.5 text-blue-700"><Megaphone size={18} /></span><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center justify-between gap-2"><h3 className="font-semibold">{a[0]}</h3><span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] font-semibold text-slate-600">{a[4]}</span></div><p className="mt-1 text-xs text-slate-500">{a[1]} · {a[2]}</p><p className="mt-3 text-sm leading-6 text-slate-700">{a[3]}</p></div></div></article>)}</div></section>}
 
