@@ -19,6 +19,24 @@ const distDir = path.join(root, "dist");
 // publicly indexable (matches public/sitemap.xml, plus /demo).
 const routes = ["/", "/solutions", "/about", "/faqs", "/privacy", "/terms", "/demo"];
 
+// Each route is written as <route>/index.html, so Netlify serves it at
+// "/<route>/" and 301-redirects "/<route>" there. Canonical URLs (here and in
+// public/sitemap.xml) use the trailing-slash form to match.
+const SITE_URL = "https://aisolutions963.com";
+const CANONICAL_TAG = '<link rel="canonical" href="https://aisolutions963.com/" />';
+const OG_URL_TAG = '<meta property="og:url" content="https://aisolutions963.com/" />';
+
+function pageUrl(route) {
+  return route === "/" ? `${SITE_URL}/` : `${SITE_URL}${route}/`;
+}
+
+function replaceOnce(html, search, replacement) {
+  if (!html.includes(search)) {
+    throw new Error(`Expected to find ${search} in dist/index.html`);
+  }
+  return html.replace(search, replacement);
+}
+
 async function main() {
   const templatePath = path.join(distDir, "index.html");
   if (!fs.existsSync(templatePath)) {
@@ -38,10 +56,10 @@ async function main() {
 
     for (const url of routes) {
       const appHtml = render(url);
-      const html = template.replace(
-        '<div id="root"></div>',
-        `<div id="root">${appHtml}</div>`
-      );
+      const canonicalUrl = pageUrl(url);
+      let html = replaceOnce(template, '<div id="root"></div>', `<div id="root">${appHtml}</div>`);
+      html = replaceOnce(html, CANONICAL_TAG, `<link rel="canonical" href="${canonicalUrl}" />`);
+      html = replaceOnce(html, OG_URL_TAG, `<meta property="og:url" content="${canonicalUrl}" />`);
 
       const outPath =
         url === "/"
