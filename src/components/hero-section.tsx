@@ -27,7 +27,8 @@ const HeroSection = ({ onPrimary }: { onPrimary: () => void }) => (
               alt="A visual overview of tasks, orders and work moving across business departments"
               width={1536}
               height={1024}
-              fetchPriority="high"
+              // React 18 only passes the lowercase HTML attribute through to the DOM.
+              {...{ fetchpriority: "high" }}
               className="w-full aspect-[4/3] object-cover object-center"
             />
           </div>
