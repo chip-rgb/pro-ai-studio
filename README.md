@@ -127,8 +127,8 @@ The development server supports hot module replacement, so most code changes app
 | Command | Description |
 |---|---|
 | `npm run dev` | Start the local Vite development server. |
-| `npm run build` | Create an optimised production build in `dist/`. |
-| `npm run build:dev` | Build using Vite's development mode. |
+| `npm run build` | Build to `dist/`, then prerender each route to static HTML (see below). |
+| `npm run build:dev` | Build using Vite's development mode (no prerendering). |
 | `npm run preview` | Preview the production build locally. |
 | `npm run lint` | Run ESLint across the project. |
 
@@ -138,6 +138,24 @@ Before publishing changes, run:
 npm run lint
 npm run build
 ```
+
+### Prerendering
+
+This is a client-side-rendered SPA, so `vite build` alone produces a `dist/index.html`
+whose `<div id="root">` is empty until the JS bundle runs — crawlers and link-preview
+bots that don't execute JavaScript would see no page content. To fix that, `npm run
+build` also runs `scripts/prerender.mjs`, which loads the real route tree
+(`src/entry-server.tsx` + `src/AppRoutes.tsx`) through Vite's SSR module loader,
+renders each route to an HTML string with `react-dom/server`, and writes it into
+`dist/<route>/index.html`. Netlify serves these per-route files for clean URLs
+automatically (exact file / pretty-URL match takes precedence over the `_redirects`
+SPA fallback), so the first HTTP response already contains real text, headings and
+metadata, and the client bundle then takes over exactly as before.
+
+The prerendered route list in `scripts/prerender.mjs` must stay in sync with
+`src/AppRoutes.tsx` and `public/sitemap.xml`. Any component rendered by those routes
+must stay SSR-safe (no `window`/`document`/`localStorage` access outside
+`useEffect`/event handlers).
 
 ## Assets and public files
 

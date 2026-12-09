@@ -1,10 +1,12 @@
 import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { Menu } from "lucide-react";
 
 const MobileMenu = () => {
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
 
   return (
     <Sheet open={open} onOpenChange={setOpen}>
@@ -15,10 +17,10 @@ const MobileMenu = () => {
       </SheetTrigger>
       <SheetContent side="right" className="w-[300px] sm:w-[400px]">
         <nav className="flex flex-col space-y-4 mt-8">
-          <a href={window.location.pathname === "/" ? "#how-it-works" : "/#how-it-works"} className="text-foreground hover:text-primary transition-colors py-2 text-lg" onClick={() => setOpen(false)}>
+          <a href={pathname === "/" ? "#how-it-works" : "/#how-it-works"} className="text-foreground hover:text-primary transition-colors py-2 text-lg" onClick={() => setOpen(false)}>
             How it works
           </a>
-          <a href={window.location.pathname === "/" ? "#services" : "/#services"} className="text-foreground hover:text-primary transition-colors py-2 text-lg" onClick={() => setOpen(false)}>
+          <a href={pathname === "/" ? "#services" : "/#services"} className="text-foreground hover:text-primary transition-colors py-2 text-lg" onClick={() => setOpen(false)}>
             Services
           </a>
           <a href="/solutions" className="text-foreground hover:text-primary transition-colors py-2 text-lg" onClick={() => setOpen(false)}>
